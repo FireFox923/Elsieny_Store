@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجري الإلكتروني المتكامل</title>
+    <title>Elsieny_Store</title>
 
     <!-- خط تجوال العربي العصري -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,7 +74,7 @@
                         <i data-lucide="store" class="w-6 h-6"></i>
                     </div>
                     <div class="min-w-0">
-                        <h1 id="store-brand-name" class="text-lg sm:text-xl font-extrabold truncate tracking-tight">متجري الخاص</h1>
+                        <h1 id="store-brand-name" class="text-lg sm:text-xl font-extrabold truncate tracking-tight">Elsieny_Store</h1>
                         <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">نشر وتحديث المنتجات محصور بالمالك</p>
                     </div>
                 </div>
@@ -167,7 +167,7 @@
                         متجر خاص محمي للمالك
                     </span>
                     <h2 id="hero-title" class="text-2xl sm:text-4xl font-extrabold leading-tight mb-3">
-                        أهلاً بك في متجري الخاص
+                        أهلاً بك في Elsieny_Store
                     </h2>
                     <p id="hero-subtitle" class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
                         تصفح المنتجات المتاحة وأضف ما يعجبك إلى سلة التسوق لإرسال طلبك مباشرة عبر واتساب. نشر وتعديل المنتجات متاح للمالك فقط.
@@ -231,12 +231,12 @@
     <!-- التذييل -->
     <footer class="mt-12 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            <p>جميع الحقوق محفوظة &copy; <span id="current-year">2026</span> — <span id="footer-store-name">متجري الخاص</span></p>
+            <p>جميع الحقوق محفوظة &copy; <span id="current-year">2026</span> — <span id="footer-store-name">Elsieny_Store</span></p>
             <p class="font-mono text-xs" dir="ltr">elsienystore-default-rtdb.firebaseio.com</p>
         </div>
     </footer>
 
-    <!-- نافذة دخول المالك (كلمة المرور + الرمز الثابت 960563) -->
+    <!-- نافذة دخول المالك (كلمة المرور + الرمز المخفي) -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
         <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
             <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
@@ -276,24 +276,16 @@
                     </button>
                 </form>
 
-                <!-- الخطوة 2: إدخال الرمز الثابت 960563 -->
+                <!-- الخطوة 2: إدخال رمز التفعيل -->
                 <form id="auth-step-2" onsubmit="verifyFixedCode(event)" class="p-6 space-y-4 hidden">
-                    <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-emerald-800 dark:text-emerald-200 flex items-center justify-between gap-2">
-                        <div>
-                            <div class="font-bold">رمز التفعيل الثابت للمالك:</div>
-                            <div class="font-mono text-base font-extrabold tracking-widest mt-0.5" dir="ltr">960563</div>
-                        </div>
-                        <button type="button" onclick="copyFixedCode()"
-                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700 font-bold hover:bg-emerald-100/50 transition-colors">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>نسخ الرمز</span>
-                        </button>
+                    <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
+                        أدخل رمز التحقق المكون من 6 أرقام لإتمام الدخول إلى لوحة المالك.
                     </div>
 
                     <div>
                         <label for="admin-otp-input" class="block text-sm font-bold mb-2">الخطوة 2: أدخل رمز التفعيل (6 أرقام)</label>
-                        <input id="admin-otp-input" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required
-                            placeholder="960563"
+                        <input id="admin-otp-input" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required
+                            placeholder="••••••"
                             class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-primary-500 focus:bg-white dark:focus:bg-slate-900 text-center text-lg font-extrabold tracking-[0.4em] outline-none" dir="ltr">
                     </div>
 
@@ -416,11 +408,6 @@
                         class="w-full px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-primary-500 focus:bg-white dark:focus:bg-slate-900 text-sm outline-none">
                 </div>
 
-                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 flex items-center justify-between">
-                    <span>رمز التفعيل الثابت لدخول المالك: <strong class="font-mono">960563</strong></span>
-                    <button type="button" onclick="copyFixedCode()" class="font-bold text-primary-600 dark:text-indigo-400 hover:underline">نسخ</button>
-                </div>
-
                 <div class="flex items-center justify-end gap-2 pt-2">
                     <button type="button" onclick="closeStoreSettingsModal()"
                         class="px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800">
@@ -480,6 +467,7 @@
         const FIREBASE_DB_URL = 'https://elsienystore-default-rtdb.firebaseio.com';
         const OWNER_PASSWORD = String(753951);
         const FIXED_VERIFY_CODE = String(960563);
+        const DEFAULT_STORE_NAME = 'Elsieny_Store';
 
         const STORAGE_KEYS = {
             PRODUCTS: 'elsieny_store_products_v2',
@@ -490,7 +478,7 @@
         };
 
         const DEFAULT_SETTINGS = {
-            name: 'متجري الخاص',
+            name: DEFAULT_STORE_NAME,
             whatsapp: '01221192867',
             password: OWNER_PASSWORD
         };
@@ -601,7 +589,7 @@
                 if (remoteSettings && typeof remoteSettings === 'object') {
                     state.settings = {
                         ...DEFAULT_SETTINGS,
-                        name: remoteSettings.name || DEFAULT_SETTINGS.name,
+                        name: remoteSettings.name || DEFAULT_STORE_NAME,
                         whatsapp: remoteSettings.whatsapp || DEFAULT_SETTINGS.whatsapp,
                         password: String(remoteSettings.password || remoteSettings.adminPassword || OWNER_PASSWORD).trim()
                     };
@@ -648,7 +636,7 @@
         }
 
         function applyStoreBranding() {
-            const name = state.settings.name || 'متجري الخاص';
+            const name = state.settings.name || DEFAULT_STORE_NAME;
             document.title = name;
             const brandEl = document.getElementById('store-brand-name');
             const heroTitle = document.getElementById('hero-title');
@@ -730,16 +718,6 @@
             setTimeout(() => document.getElementById('admin-otp-input')?.focus(), 80);
         }
 
-        function copyFixedCode() {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(FIXED_VERIFY_CODE)
-                    .then(() => showToast('تم نسخ الرمز 960563', 'success'))
-                    .catch(() => showToast(`الرمز هو: ${FIXED_VERIFY_CODE}`, 'info'));
-            } else {
-                showToast(`الرمز هو: ${FIXED_VERIFY_CODE}`, 'info');
-            }
-        }
-
         function verifyFixedCode(e) {
             e.preventDefault();
             if (!pendingPasswordVerified) {
@@ -748,7 +726,7 @@
             }
             const code = document.getElementById('admin-otp-input').value.trim();
             if (code !== FIXED_VERIFY_CODE) {
-                showToast('رمز التفعيل غير صحيح (الرمز هو 960563)', 'error');
+                showToast('رمز التفعيل غير صحيح', 'error');
                 return;
             }
 
@@ -1261,7 +1239,7 @@
             const total = state.cart.reduce((sum, i) => sum + (Number(i.price) || 0) * i.qty, 0);
 
             const lines = [
-                `مرحباً، أود إتمام طلب جديد من *${state.settings.name || 'متجري الخاص'}*:`,
+                `مرحباً، أود إتمام طلب جديد من *${state.settings.name || DEFAULT_STORE_NAME}*:`,
                 ''
             ];
             if (customerName) lines.push(`الاسم: ${customerName}`);
@@ -1284,6 +1262,7 @@
             state.settings = {
                 ...DEFAULT_SETTINGS,
                 ...savedSettings,
+                name: savedSettings.name || DEFAULT_STORE_NAME,
                 password: String(savedSettings.password || OWNER_PASSWORD).trim()
             };
             state.products = loadFromStorage(STORAGE_KEYS.PRODUCTS, []);
