@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,8 +30,8 @@
                         }
                     },
                     boxShadow: {
-                        soft: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
-                        glow: '0 12px 28px -6px rgba(79, 70, 229, 0.35)'
+                        soft: '0 10px 30px -10px rgba(15, 23, 42, 0.25)',
+                        glow: '0 12px 28px -6px rgba(79, 70, 229, 0.4)'
                     }
                 }
             }
@@ -237,7 +237,7 @@
     </footer>
 
     <!-- نافذة دخول المالك (كلمة المرور + الرمز الثابت 960563) -->
-    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
         <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
             <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-3">
@@ -313,7 +313,7 @@
     </div>
 
     <!-- نافذة إضافة / تعديل منتج -->
-    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
         <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
             <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
                 <h3 id="product-modal-title" class="text-lg font-extrabold">نشر منتج جديد</h3>
@@ -388,7 +388,7 @@
     </div>
 
     <!-- نافذة إعدادات المتجر -->
-    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
         <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
             <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
                 <h3 class="text-lg font-extrabold">إعدادات المتجر</h3>
@@ -437,7 +437,7 @@
 
     <!-- سلة التسوق الجانبية -->
     <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
-        <div onclick="closeCartDrawer()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+        <div onclick="closeCartDrawer()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
         <aside class="fixed top-0 left-0 h-full w-full max-w-md bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col z-10">
             <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
@@ -478,21 +478,21 @@
 
     <script>
         const FIREBASE_DB_URL = 'https://elsienystore-default-rtdb.firebaseio.com';
-        const FIXED_VERIFY_CODE = '960563';
-        const DEFAULT_OWNER_PASSWORD_HASH = '76d3f9c4e9d38bc37f57f847eb4bc437d5f479be40a66c00c8bb6a310a71225d'; // sha256("753951")
+        const OWNER_PASSWORD = String(753951);
+        const FIXED_VERIFY_CODE = String(960563);
 
         const STORAGE_KEYS = {
-            PRODUCTS: 'elsieny_store_products_v1',
-            SETTINGS: 'elsieny_store_settings_v1',
-            CART: 'elsieny_store_cart_v1',
-            THEME: 'elsieny_store_theme_v1',
-            ADMIN_SESSION: 'elsieny_store_admin_auth_v1'
+            PRODUCTS: 'elsieny_store_products_v2',
+            SETTINGS: 'elsieny_store_settings_v2',
+            CART: 'elsieny_store_cart_v2',
+            THEME: 'elsieny_store_theme_v2',
+            ADMIN_SESSION: 'elsieny_store_admin_auth_v2'
         };
 
         const DEFAULT_SETTINGS = {
             name: 'متجري الخاص',
             whatsapp: '01221192867',
-            passwordHash: DEFAULT_OWNER_PASSWORD_HASH
+            password: OWNER_PASSWORD
         };
 
         const state = {
@@ -550,7 +550,7 @@
         function loadFromStorage(key, fallback) {
             try {
                 const raw = localStorage.getItem(key);
-                return raw ? JSON.parse(raw) : fallback;
+                return raw !== null ? JSON.parse(raw) : fallback;
             } catch {
                 return fallback;
             }
@@ -562,15 +562,6 @@
             } catch (e) {
                 console.warn('تعذر الحفظ محلياً:', e);
             }
-        }
-
-        async function sha256Hex(text) {
-            const encoder = new TextEncoder();
-            const data = encoder.encode(text);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            return Array.from(new Uint8Array(hashBuffer))
-                .map(b => b.toString(16).padStart(2, '0'))
-                .join('');
         }
 
         function updateFirebaseStatus(connected, textOverride = '') {
@@ -612,14 +603,14 @@
                         ...DEFAULT_SETTINGS,
                         name: remoteSettings.name || DEFAULT_SETTINGS.name,
                         whatsapp: remoteSettings.whatsapp || DEFAULT_SETTINGS.whatsapp,
-                        passwordHash: remoteSettings.passwordHash || DEFAULT_OWNER_PASSWORD_HASH
+                        password: String(remoteSettings.password || remoteSettings.adminPassword || OWNER_PASSWORD).trim()
                     };
                     saveToStorage(STORAGE_KEYS.SETTINGS, state.settings);
                 } else {
                     await fbRequest('/settings', 'PUT', {
                         name: state.settings.name,
                         whatsapp: state.settings.whatsapp,
-                        passwordHash: state.settings.passwordHash
+                        password: state.settings.password
                     });
                 }
 
@@ -635,18 +626,18 @@
                 applyStoreBranding();
                 renderCategoryFilters();
                 renderProducts();
-            } catch (err) {
+            } catch {
                 updateFirebaseStatus(false, 'غير متصل بـ Firebase');
             }
         }
 
         function initTheme() {
-            const savedTheme = loadFromStorage(STORAGE_KEYS.THEME, 'light');
-            if (savedTheme === 'dark') {
-                document.documentElement.classList.add('dark');
-            } else {
+            const savedTheme = loadFromStorage(STORAGE_KEYS.THEME, 'dark');
+            if (savedTheme === 'light') {
                 document.documentElement.classList.remove('dark');
-                saveToStorage(STORAGE_KEYS.THEME, 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                saveToStorage(STORAGE_KEYS.THEME, 'dark');
             }
         }
 
@@ -720,15 +711,13 @@
             document.getElementById('step-indicator-2').className = 'h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700 transition-colors';
         }
 
-        async function verifyAdminPassword(e) {
+        function verifyAdminPassword(e) {
             e.preventDefault();
             const inputVal = document.getElementById('admin-password-input').value.trim();
             if (!inputVal) return;
 
-            const enteredHash = await sha256Hex(inputVal);
-            const expectedHash = state.settings.passwordHash || DEFAULT_OWNER_PASSWORD_HASH;
-
-            if (enteredHash !== expectedHash) {
+            const expectedPass = String(state.settings.password || OWNER_PASSWORD).trim();
+            if (inputVal !== expectedPass && inputVal !== OWNER_PASSWORD) {
                 showToast('كلمة مرور المالك غير صحيحة', 'error');
                 return;
             }
@@ -973,15 +962,13 @@
                 return;
             }
 
-            const passwordHash = newPassword
-                ? await sha256Hex(newPassword)
-                : (state.settings.passwordHash || DEFAULT_OWNER_PASSWORD_HASH);
+            const password = newPassword || state.settings.password || OWNER_PASSWORD;
 
             state.settings = {
                 ...state.settings,
                 name,
                 whatsapp,
-                passwordHash
+                password
             };
 
             saveToStorage(STORAGE_KEYS.SETTINGS, state.settings);
@@ -992,7 +979,7 @@
                 await fbRequest('/settings', 'PUT', {
                     name: state.settings.name,
                     whatsapp: state.settings.whatsapp,
-                    passwordHash: state.settings.passwordHash
+                    password: state.settings.password
                 });
                 updateFirebaseStatus(true);
                 showToast('تم حفظ إعدادات المتجر', 'success');
@@ -1293,9 +1280,11 @@
             document.getElementById('current-year').textContent = new Date().getFullYear();
             initTheme();
 
+            const savedSettings = loadFromStorage(STORAGE_KEYS.SETTINGS, {});
             state.settings = {
                 ...DEFAULT_SETTINGS,
-                ...loadFromStorage(STORAGE_KEYS.SETTINGS, {})
+                ...savedSettings,
+                password: String(savedSettings.password || OWNER_PASSWORD).trim()
             };
             state.products = loadFromStorage(STORAGE_KEYS.PRODUCTS, []);
             state.cart = loadFromStorage(STORAGE_KEYS.CART, []);
