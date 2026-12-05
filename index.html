@@ -46,7 +46,6 @@
             font-family: 'Tajawal', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-        /* شريط تمرير أنيق */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -65,13 +64,10 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-    <!-- ===================================================================== -->
-    <!-- شريط التنقل العلوي الثابت (Navbar) -->
-    <!-- ===================================================================== -->
+    <!-- شريط التنقل العلوي الثابت -->
     <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="h-16 sm:h-20 flex items-center justify-between gap-3">
-                <!-- هوية المتجر -->
                 <div class="flex items-center gap-3 min-w-0">
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary-600 to-indigo-500 text-white flex items-center justify-center shadow-glow shrink-0">
                         <i data-lucide="store" class="w-6 h-6"></i>
@@ -82,7 +78,6 @@
                     </div>
                 </div>
 
-                <!-- شريط البحث (للشاشات المتوسطة والكبيرة) -->
                 <div class="hidden md:flex flex-1 max-w-md mx-4">
                     <div class="relative w-full">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -92,16 +87,13 @@
                     </div>
                 </div>
 
-                <!-- أزرار التحكم -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <!-- حالة الاتصال بقاعدة البيانات -->
                     <span id="firebase-status-badge" title="حالة الاتصال بقاعدة بيانات Firebase Realtime Database"
                         class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
                         <span id="firebase-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
                         <span id="firebase-status-text">جاري الاتصال بـ Firebase...</span>
                     </span>
 
-                    <!-- زر دخول المالك / نشر منتج -->
                     <button id="admin-toggle-btn" onclick="handleAdminButtonClick()"
                         class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-sm font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
                         title="بوابة مالك المتجر">
@@ -109,14 +101,12 @@
                         <span id="admin-btn-text" class="hidden sm:inline">دخول المالك</span>
                     </button>
 
-                    <!-- زر تبديل الوضع الليلي -->
                     <button onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي"
                         class="p-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all">
                         <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
                         <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
                     </button>
 
-                    <!-- زر سلة التسوق -->
                     <button onclick="openCartDrawer()"
                         class="relative flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold shadow-glow transition-all">
                         <i data-lucide="shopping-bag" class="w-4 h-4"></i>
@@ -126,7 +116,6 @@
                 </div>
             </div>
 
-            <!-- شريط البحث للهواتف -->
             <div class="pb-3 md:hidden">
                 <div class="relative w-full">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -138,9 +127,7 @@
         </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- شريط تنبيه وضع المالك النشط (يظهر فقط بعد اجتياز التحقق المزدوج) -->
-    <!-- ===================================================================== -->
+    <!-- شريط تنبيه وضع المالك النشط -->
     <div id="admin-banner" class="hidden bg-emerald-600 text-white border-b border-emerald-700/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
             <div class="flex items-center gap-2 font-bold">
@@ -167,11 +154,8 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- المحتوى الرئيسي للمتجر -->
-    <!-- ===================================================================== -->
+    <!-- المحتوى الرئيسي -->
     <main class="flex-1">
-        <!-- قسم الترحيب العلوي (Hero) -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-primary-700 text-white p-6 sm:p-10 shadow-soft">
                 <div class="relative z-10 max-w-2xl">
@@ -198,19 +182,14 @@
                         </button>
                     </div>
                 </div>
-                <!-- عناصر زخرفية -->
                 <div class="hidden sm:block w-64 h-64 rounded-full bg-indigo-400/20 blur-3xl absolute -left-12 -bottom-16 pointer-events-none"></div>
                 <div class="hidden sm:block w-52 h-52 rounded-full bg-primary-300/20 blur-3xl absolute left-32 -top-16 pointer-events-none"></div>
             </div>
         </section>
 
-        <!-- قسم المنتجات والتصفية -->
         <section id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <!-- شريط تصفية الفئات والترتيب -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
-                    <!-- يتم توليد الفئات ديناميكياً -->
-                </div>
+                <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0"></div>
 
                 <div class="flex items-center gap-2 shrink-0">
                     <span class="text-sm text-slate-500 dark:text-slate-400">ترتيب حسب:</span>
@@ -223,7 +202,6 @@
                 </div>
             </div>
 
-            <!-- مؤشر حالة قاعدة البيانات -->
             <div class="mb-6 px-4 py-2.5 rounded-2xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <div class="flex items-center gap-2">
                     <i data-lucide="database" class="w-4 h-4 text-primary-600 dark:text-indigo-400"></i>
@@ -232,12 +210,8 @@
                 <span id="db-sync-note" class="font-medium">مزامنة فورية مع قاعدة البيانات</span>
             </div>
 
-            <!-- شبكة المنتجات -->
-            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                <!-- يتم عرض المنتجات ديناميكياً -->
-            </div>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
 
-            <!-- حالة المتجر الفارغ أو عدم وجود نتائج -->
             <div id="empty-state" class="hidden text-center py-16 px-4 rounded-3xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700">
                 <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4">
                     <i data-lucide="package-open" class="w-8 h-8"></i>
@@ -251,9 +225,7 @@
         </section>
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- التذييل السفلي (Footer) -->
-    <!-- ===================================================================== -->
+    <!-- التذييل السفلي -->
     <footer class="mt-12 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
             <p>جميع الحقوق محفوظة &copy; <span id="current-year">2026</span> — <span id="footer-store-name">متجري الخاص</span></p>
@@ -261,13 +233,10 @@
         </div>
     </footer>
 
-    <!-- ===================================================================== -->
-    <!-- نافذة التحقق المزدوج للمالك (كلمة المرور + إرسال كود تلقائي لواتساب) -->
-    <!-- ===================================================================== -->
+    <!-- نافذة التحقق المزدوج للمالك -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-        <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-            <!-- رأس النافذة -->
-            <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-primary-50 dark:bg-indigo-950 text-primary-600 dark:text-indigo-400 flex items-center justify-center">
                         <i data-lucide="shield-lock" class="w-5 h-5"></i>
@@ -282,70 +251,84 @@
                 </button>
             </div>
 
-            <!-- مؤشر الخطوات -->
-            <div class="px-6 pt-4 flex items-center gap-2">
-                <div id="step-indicator-1" class="h-1.5 flex-1 rounded-full bg-primary-600 transition-colors"></div>
-                <div id="step-indicator-2" class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700 transition-colors"></div>
-            </div>
-
-            <!-- الخطوة 1: كلمة المرور -->
-            <form id="auth-step-1" onsubmit="verifyAdminPassword(event)" class="p-6 space-y-4">
-                <div>
-                    <label for="admin-password-input" class="block text-sm font-bold mb-2">الخطوة 1: أدخل كلمة مرور المالك</label>
-                    <input id="admin-password-input" type="password" required autocomplete="current-password"
-                        placeholder="أدخل كلمة المرور"
-                        class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-primary-500 focus:bg-white dark:focus:bg-slate-900 text-sm outline-none">
+            <div class="overflow-y-auto">
+                <div class="px-6 pt-4 flex items-center gap-2">
+                    <div id="step-indicator-1" class="h-1.5 flex-1 rounded-full bg-primary-600 transition-colors"></div>
+                    <div id="step-indicator-2" class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700 transition-colors"></div>
                 </div>
-                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                    بعد التحقق من كلمة المرور، سيتم إرسال كود التفعيل تلقائياً إلى رقم واتساب المالك دون عرضه على الشاشة.
-                </p>
-                <button type="submit" id="verify-password-btn"
-                    class="w-full py-3 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm shadow-glow transition-all flex items-center justify-center gap-2">
-                    <span>متابعة وإرسال كود واتساب</span>
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                </button>
-            </form>
 
-            <!-- الخطوة 2: إدخال كود التفعيل المرسل لواتساب -->
-            <form id="auth-step-2" onsubmit="verifyWhatsAppOTP(event)" class="p-6 space-y-4 hidden">
-                <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-emerald-800 dark:text-emerald-200 space-y-1">
-                    <div class="font-bold flex items-center gap-1.5">
-                        <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
-                        <span>رقم واتساب المالك: <span id="masked-whatsapp-display" class="font-mono" dir="ltr">0122****867</span></span>
+                <!-- الخطوة 1: كلمة المرور -->
+                <form id="auth-step-1" onsubmit="verifyAdminPassword(event)" class="p-6 space-y-4">
+                    <div>
+                        <label for="admin-password-input" class="block text-sm font-bold mb-2">الخطوة 1: أدخل كلمة مرور المالك</label>
+                        <input id="admin-password-input" type="password" required autocomplete="current-password"
+                            placeholder="أدخل كلمة المرور"
+                            class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-primary-500 focus:bg-white dark:focus:bg-slate-900 text-sm outline-none">
                     </div>
-                    <p id="otp-delivery-status" class="text-[11px] opacity-90">جاري إرسال كود التفعيل تلقائياً...</p>
-                </div>
 
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <label for="admin-otp-input" class="text-sm font-bold">الخطوة 2: أدخل كود التفعيل (6 أرقام)</label>
-                        <button type="button" onclick="resendAutomaticOTP()"
-                            class="text-xs font-bold text-primary-600 dark:text-indigo-400 hover:underline">
-                            إعادة إرسال تلقائي
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">رابط Webhook الإرسال التلقائي</span>
+                            <span id="auth-webhook-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">مفعل</span>
+                        </div>
+                        <input id="auth-webhook-url-input" type="url" dir="ltr"
+                            placeholder="https://hook.eu1.make.com/..."
+                            class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-primary-500">
+                        <input id="auth-webhook-token-input" type="password" dir="ltr"
+                            placeholder="Bearer / API Key (اختياري)"
+                            class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-primary-500">
+                        <button type="button" onclick="saveWebhookFromAuthModal()"
+                            class="w-full py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white text-xs font-bold transition-colors">
+                            حفظ ومزامنة رابط الويبهوك
                         </button>
                     </div>
-                    <input id="admin-otp-input" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required
-                        placeholder="000000"
-                        class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-primary-500 focus:bg-white dark:focus:bg-slate-900 text-center text-lg font-extrabold tracking-[0.4em] outline-none" dir="ltr">
-                </div>
 
-                <div class="flex items-center gap-2 pt-1">
-                    <button type="button" onclick="backToPasswordStep()"
-                        class="px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                        رجوع
+                    <button type="submit" id="verify-password-btn"
+                        class="w-full py-3 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm shadow-glow transition-all flex items-center justify-center gap-2">
+                        <span>متابعة وإرسال كود واتساب</span>
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     </button>
-                    <button type="submit"
-                        class="flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors">
-                        تأكيد الدخول وفتح النشر
-                    </button>
-                </div>
-            </form>
+                </form>
+
+                <!-- الخطوة 2: إدخال كود التفعيل المرسل لواتساب -->
+                <form id="auth-step-2" onsubmit="verifyWhatsAppOTP(event)" class="p-6 space-y-4 hidden">
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs text-emerald-800 dark:text-emerald-200 space-y-1">
+                        <div class="font-bold flex items-center gap-1.5">
+                            <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                            <span>رقم واتساب المالك: <span id="masked-whatsapp-display" class="font-mono" dir="ltr">0122****867</span></span>
+                        </div>
+                        <p id="otp-delivery-status" class="text-[11px] opacity-90">جاري إرسال كود التفعيل تلقائياً...</p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="admin-otp-input" class="text-sm font-bold">الخطوة 2: أدخل كود التفعيل (6 أرقام)</label>
+                            <button type="button" onclick="resendAutomaticOTP()"
+                                class="text-xs font-bold text-primary-600 dark:text-indigo-400 hover:underline">
+                                إعادة إرسال تلقائي
+                            </button>
+                        </div>
+                        <input id="admin-otp-input" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required
+                            placeholder="000000"
+                            class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-primary-500 focus:bg-white dark:focus:bg-slate-900 text-center text-lg font-extrabold tracking-[0.4em] outline-none" dir="ltr">
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-1">
+                        <button type="button" onclick="backToPasswordStep()"
+                            class="px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                            رجوع
+                        </button>
+                        <button type="submit"
+                            class="flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors">
+                            تأكيد الدخول وفتح النشر
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- نافذة إضافة / تعديل منتج (للمالك فقط) -->
-    <!-- ===================================================================== -->
+    <!-- نافذة إضافة / تعديل منتج -->
     <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
         <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
             <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
@@ -377,7 +360,6 @@
                     </div>
                 </div>
 
-                <!-- صورة المنتج: رفع من الجهاز أو رابط -->
                 <div class="space-y-2.5">
                     <label class="block text-sm font-bold">صورة المنتج (رفع من الجهاز أو رابط مباشر)</label>
                     <div class="flex flex-col sm:flex-row gap-2">
@@ -421,9 +403,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- نافذة إعدادات الأمان والمتجر (للمالك فقط) -->
-    <!-- ===================================================================== -->
+    <!-- نافذة إعدادات الأمان والمتجر -->
     <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
         <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
             <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
@@ -457,17 +437,19 @@
                         إرسال كود التحقق التلقائي لواتساب (Webhook / API)
                     </div>
                     <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                        لإرسال الكود تلقائياً إلى واتساب دون فتح رابط أو كشف الكود، اربط رابط Webhook الخاص بخدمة الإرسال (مثل Make / n8n / Cloud Function / WhatsApp API) ليستقبل <code class="font-mono">phone</code> و<code class="font-mono">otp</code> و<code class="font-mono">message</code>.
+                        يرسل المتجر تلقائياً طلب <code class="font-mono">POST</code> بصيغة JSON يحتوي على <code class="font-mono">phone</code> و <code class="font-mono">otp</code> و <code class="font-mono">message</code> إلى الرابط أدناه عند طلب كود الدخول.
                     </p>
                     <div>
-                        <label for="setting-otp-webhook" class="block text-xs font-bold mb-1">رابط Webhook الإرسال التلقائي</label>
-                        <input id="setting-otp-webhook" type="url" dir="ltr" placeholder="https://your-webhook-endpoint.example.com/send-otp"
-                            class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-primary-500">
+                        <label for="setting-otp-webhook-url" class="block text-xs font-bold mb-1">رابط Webhook / WhatsApp API</label>
+                        <input id="setting-otp-webhook-url" type="url" dir="ltr"
+                            placeholder="https://hook.eu1.make.com/fffs9406ax11g3t8vuj7hrixyhso7gb2"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-primary-500">
                     </div>
                     <div>
-                        <label for="setting-otp-token" class="block text-xs font-bold mb-1">مفتاح التفويض Bearer Token (اختياري)</label>
-                        <input id="setting-otp-token" type="password" dir="ltr" placeholder="Bearer / API Key"
-                            class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-primary-500">
+                        <label for="setting-otp-api-token" class="block text-xs font-bold mb-1">مفتاح التفويض Bearer / API Key (اختياري)</label>
+                        <input id="setting-otp-api-token" type="password" dir="ltr"
+                            placeholder="اتركه فارغاً إذا لم يكن مطلوباً"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-primary-500">
                     </div>
                 </div>
 
@@ -477,165 +459,238 @@
                         إلغاء
                     </button>
                     <button type="submit"
-                        class="px-6 py-2.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold shadow-glow transition-all">
-                        حفظ ومزامنة الإعدادات
+                        class="px-6 py-2.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold shadow-glow">
+                        حفظ الإعدادات
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- درج سلة التسوق الجانبي (Cart Drawer) -->
-    <!-- ===================================================================== -->
-    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
-        <div onclick="closeCartDrawer()" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
-        <aside class="relative mr-auto h-full w-full max-w-md bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
-            <!-- رأس السلة -->
+    <!-- درج سلة التسوق الجانبي -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-slate-950/55 backdrop-blur-sm">
+        <div onclick="closeCartDrawer()" class="flex-1"></div>
+        <aside class="w-full max-w-md bg-white dark:bg-slate-900 h-full shadow-2xl border-r border-slate-200 dark:border-slate-800 flex flex-col">
             <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                <div>
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-primary-600 dark:text-indigo-400"></i>
                     <h3 class="text-lg font-extrabold">سلة التسوق</h3>
-                    <p id="cart-items-count-label" class="text-xs text-slate-500">0 منتجات في السلة</p>
                 </div>
                 <button onclick="closeCartDrawer()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <!-- قائمة عناصر السلة -->
-            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
-                <!-- يتم عرض عناصر السلة ديناميكياً -->
-            </div>
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
 
-            <!-- ملخص الطلب وإرساله -->
-            <div class="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 space-y-4">
-                <div class="space-y-1.5 text-sm">
-                    <div class="flex items-center justify-between text-slate-600 dark:text-slate-400">
-                        <span>المجموع الفرعي</span>
-                        <span id="cart-subtotal" class="font-bold">0.00 ج.م</span>
-                    </div>
-                    <div class="flex items-center justify-between text-base font-extrabold text-slate-900 dark:text-white pt-1 border-t border-slate-200/70 dark:border-slate-800">
-                        <span>الإجمالي النهائي</span>
-                        <span id="cart-total" class="text-primary-600 dark:text-indigo-400">0.00 ج.م</span>
-                    </div>
-                </div>
-
+            <div id="cart-footer" class="p-6 border-t border-slate-100 dark:border-slate-800 space-y-4 bg-slate-50/70 dark:bg-slate-900/90">
                 <div class="space-y-2.5">
                     <input id="customer-name-input" type="text" placeholder="اسمك الكامل (اختياري)"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-primary-500">
-                    <input id="customer-address-input" type="text" placeholder="عنوان التوصيل بالتفصيل (اختياري)"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-primary-500">
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-primary-500">
+                    <input id="customer-note-input" type="text" placeholder="عنوان التوصيل أو ملاحظة (اختياري)"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-primary-500">
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <button onclick="sendOrderViaWhatsApp()"
-                        class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-colors">
-                        <i data-lucide="send" class="w-4 h-4"></i>
-                        <span>إرسال الطلب عبر واتساب</span>
-                    </button>
-                    <button onclick="copyOrderDetails()"
-                        class="w-full py-3 px-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors">
-                        <i data-lucide="copy" class="w-4 h-4"></i>
-                        <span>نسخ تفاصيل الطلب</span>
-                    </button>
+                <div class="flex items-center justify-between text-base font-extrabold pt-1">
+                    <span>الإجمالي:</span>
+                    <span id="cart-total-price" class="text-primary-600 dark:text-indigo-400">0.00 ج.م</span>
                 </div>
+
+                <button onclick="checkoutViaWhatsApp()"
+                    class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>إتمام الطلب عبر واتساب</span>
+                </button>
             </div>
         </aside>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- حاوية التنبيهات العائمة (Toast Container) -->
-    <!-- ===================================================================== -->
+    <!-- حاوية التنبيهات العائمة -->
     <div id="toast-container" class="fixed bottom-5 left-5 z-[60] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- ===================================================================== -->
-    <!-- منطق التطبيق الكامل (JavaScript) -->
+    <!-- منطق التطبيق وقاعدة بيانات Firebase Realtime Database -->
     <!-- ===================================================================== -->
     <script>
-        // إعدادات قاعدة بيانات Firebase Realtime Database
-        const FIREBASE_DB_URL = 'https://elsienystore-default-rtdb.firebaseio.com';
-        let firebaseConnected = false;
+        const DEFAULT_WEBHOOK_URL = 'https://hook.eu1.make.com/fffs9406ax11g3t8vuj7hrixyhso7gb2';
+        const DEFAULT_OWNER_WHATSAPP = '01221192867';
 
-        // حالة التطبيق (يبدأ المتجر فارغاً تماماً بانتظار منتجات المالك)
-        let products = [];
-        let cart = [];
-        let storeSettings = {
+        const FIREBASE_CONFIG = {
+            databaseURL: 'https://elsienystore-default-rtdb.firebaseio.com',
+            productsPath: '/products.json',
+            settingsPath: '/settings.json'
+        };
+
+        const STORAGE_KEYS = {
+            PRODUCTS: 'my_private_store_products_v1',
+            CART: 'my_private_store_cart_v1',
+            SETTINGS: 'my_private_store_settings_v1',
+            THEME: 'my_private_store_theme_v1',
+            ADMIN_SESSION: 'my_private_store_admin_session_v1'
+        };
+
+        const DEFAULT_SETTINGS = {
             name: 'متجري الخاص',
-            whatsapp: '01221192867',
+            whatsapp: DEFAULT_OWNER_WHATSAPP,
             adminPassword: '753951',
-            otpWebhookUrl: '',
+            otpWebhookUrl: DEFAULT_WEBHOOK_URL,
             otpApiToken: ''
         };
-        let currentCategory = 'الكل';
-        let searchQuery = '';
-        let sortBy = 'newest';
-        let isAdminAuthenticated = false;
-        let generatedOTP = null;
-        let otpExpiresAt = 0;
-        let uploadedImageBase64 = '';
 
-        // تحويل رقم الواتساب المصري إلى الصيغة الدولية (201221192867)
-        function formatInternationalWhatsApp(phone) {
-            let cleaned = String(phone || '01221192867').replace(/[^0-9]/g, '');
-            if (cleaned.startsWith('01') && cleaned.length === 11) {
-                return '2' + cleaned;
+        let state = {
+            products: [],
+            cart: [],
+            settings: { ...DEFAULT_SETTINGS },
+            searchQuery: '',
+            selectedCategory: 'الكل',
+            sortBy: 'newest',
+            isAdminAuthenticated: false,
+            pendingOTP: null,
+            pendingOTPExpiresAt: 0,
+            currentProductImageData: '',
+            firebaseConnected: false
+        };
+
+        function loadFromStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (err) {
+                return fallback;
             }
-            if (cleaned.startsWith('00')) {
-                return cleaned.slice(2);
-            }
-            return cleaned || '201221192867';
         }
 
-        // تنسيق المبالغ بالجنيه المصري
-        function formatPrice(amount) {
-            const num = Number(amount) || 0;
-            return num.toLocaleString('ar-EG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ج.م';
+        function saveToStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (err) {}
         }
 
-        // إظهار تنبيه عائم (Toast)
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-
-            const styles = {
-                success: 'bg-emerald-600 text-white border-emerald-700',
-                danger: 'bg-rose-600 text-white border-rose-700',
-                info: 'bg-slate-900 dark:bg-slate-800 text-white border-slate-700'
+        function normalizeSettings(rawSettings) {
+            const merged = {
+                ...DEFAULT_SETTINGS,
+                ...(rawSettings && typeof rawSettings === 'object' ? rawSettings : {})
             };
 
-            const toast = document.createElement('div');
-            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-bold flex items-center justify-between gap-3 transition-all duration-300 ${styles[type] || styles.info}`;
-            toast.innerHTML = `<span>${escapeHTML(message)}</span>`;
+            merged.name = (typeof merged.name === 'string' && merged.name.trim()) ? merged.name.trim() : DEFAULT_SETTINGS.name;
+            merged.whatsapp = (typeof merged.whatsapp === 'string' && merged.whatsapp.trim()) ? merged.whatsapp.trim() : DEFAULT_OWNER_WHATSAPP;
+            merged.adminPassword = (typeof merged.adminPassword === 'string' && merged.adminPassword.trim()) ? merged.adminPassword.trim() : DEFAULT_SETTINGS.adminPassword;
+            merged.otpWebhookUrl = (typeof merged.otpWebhookUrl === 'string' && merged.otpWebhookUrl.trim()) ? merged.otpWebhookUrl.trim() : DEFAULT_WEBHOOK_URL;
+            merged.otpApiToken = (typeof merged.otpApiToken === 'string') ? merged.otpApiToken.trim() : '';
 
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateY(8px)';
-                setTimeout(() => toast.remove(), 250);
-            }, 3400);
+            return merged;
         }
 
-        // تأمين النصوص ضد XSS
-        function escapeHTML(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+        function setFirebaseStatus(status, label) {
+            const dot = document.getElementById('firebase-status-dot');
+            const text = document.getElementById('firebase-status-text');
+            const note = document.getElementById('db-sync-note');
+
+            if (!dot || !text) return;
+
+            dot.className = 'w-2 h-2 rounded-full';
+            if (status === 'connected') {
+                dot.classList.add('bg-emerald-500');
+                text.textContent = label || 'متصل بـ Firebase';
+                if (note) note.textContent = 'متصل ومزامن مع Firebase Realtime Database';
+            } else if (status === 'error') {
+                dot.classList.add('bg-rose-500');
+                text.textContent = label || 'وضع محلي احتياطي';
+                if (note) note.textContent = 'تعذر الوصول السحابي — يتم الحفظ محلياً';
+            } else {
+                dot.classList.add('bg-amber-500');
+                text.textContent = label || 'جاري الاتصال بـ Firebase...';
+            }
         }
 
-        // صورة بديلة SVG عند غياب الصورة أو فشل تحميلها
-        function getFallbackImage(label = 'منتج') {
-            const safeLabel = String(label || 'منتج').slice(0, 22).replace(/[<>&"]/g, '');
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="600" height="400" fill="#eef2ff"/><circle cx="300" cy="165" r="56" fill="#c7d2fe"/><path d="M278 165h44M300 143v44" stroke="#4f46e5" stroke-width="6" stroke-linecap="round"/><text x="300" y="255" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="24" font-weight="700" fill="#334155">${safeLabel}</text></svg>`;
-            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        async function firebaseRequest(path, method = 'GET', data = null) {
+            const baseUrl = FIREBASE_CONFIG.databaseURL.replace(/\/+$/, '');
+            const cleanPath = path.startsWith('/') ? path : `/${path}`;
+            const url = `${baseUrl}${cleanPath}`;
+
+            const options = {
+                method,
+                headers: { 'Content-Type': 'application/json' }
+            };
+
+            if (method !== 'GET' && method !== 'HEAD') {
+                options.body = JSON.stringify(data);
+            }
+
+            const response = await fetch(url, options);
+            if (!response.ok) {
+                throw new Error(`Firebase HTTP ${response.status}`);
+            }
+            return await response.json();
         }
 
-        // تهيئة الوضع الليلي
-        function initDarkMode() {
-            const savedTheme = localStorage.getItem('my_store_theme');
-            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        function normalizeProductsArray(rawData) {
+            if (!rawData) return [];
+            if (Array.isArray(rawData)) {
+                return rawData.filter(Boolean);
+            }
+            if (typeof rawData === 'object') {
+                return Object.entries(rawData).map(([key, item]) => ({
+                    ...item,
+                    id: item && item.id ? item.id : key
+                }));
+            }
+            return [];
+        }
+
+        async function syncAllProductsToFirebase(productsList) {
+            const mapObj = {};
+            productsList.forEach((prod) => {
+                if (prod && prod.id) {
+                    mapObj[prod.id] = prod;
+                }
+            });
+            await firebaseRequest(FIREBASE_CONFIG.productsPath, 'PUT', mapObj);
+        }
+
+        async function syncSettingsToFirebase(settingsObj) {
+            const cleanSettings = normalizeSettings(settingsObj);
+            await firebaseRequest(FIREBASE_CONFIG.settingsPath, 'PUT', cleanSettings);
+        }
+
+        async function loadInitialDataFromFirebase() {
+            setFirebaseStatus('connecting', 'جاري مزامنة Firebase...');
+            try {
+                const [remoteProducts, remoteSettings] = await Promise.all([
+                    firebaseRequest(FIREBASE_CONFIG.productsPath, 'GET'),
+                    firebaseRequest(FIREBASE_CONFIG.settingsPath, 'GET')
+                ]);
+
+                state.firebaseConnected = true;
+                setFirebaseStatus('connected', 'متصل بـ Firebase');
+
+                state.products = normalizeProductsArray(remoteProducts);
+                saveToStorage(STORAGE_KEYS.PRODUCTS, state.products);
+
+                state.settings = normalizeSettings(remoteSettings);
+                saveToStorage(STORAGE_KEYS.SETTINGS, state.settings);
+
+                if (!remoteSettings || !remoteSettings.otpWebhookUrl) {
+                    await syncSettingsToFirebase(state.settings).catch(() => {});
+                }
+
+                applyStoreSettingsToUI();
+                renderCategoryFilters();
+                renderProducts();
+            } catch (err) {
+                console.warn('Firebase sync fallback:', err);
+                state.firebaseConnected = false;
+                setFirebaseStatus('error', 'وضع محلي مؤقت');
+                applyStoreSettingsToUI();
+                renderCategoryFilters();
+                renderProducts();
+            }
+        }
+
+        function initTheme() {
+            const savedTheme = loadFromStorage(STORAGE_KEYS.THEME, null);
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
                 document.documentElement.classList.add('dark');
             } else {
                 document.documentElement.classList.remove('dark');
@@ -644,608 +699,399 @@
 
         function toggleDarkMode() {
             const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('my_store_theme', isDark ? 'dark' : 'light');
-            lucide.createIcons();
+            saveToStorage(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+            refreshIcons();
         }
 
-        // تطبيق اسم المتجر في الواجهة
-        function applyStoreSettings() {
-            const name = storeSettings.name || 'متجري الخاص';
-            document.title = name;
-            document.getElementById('store-brand-name').textContent = name;
-            document.getElementById('hero-title').textContent = `أهلاً بك في ${name}`;
-            document.getElementById('footer-store-name').textContent = name;
-        }
-
-        // تحديث شارة حالة الاتصال بـ Firebase
-        function updateFirebaseStatusBadge(connected, labelText) {
-            firebaseConnected = connected;
-            const dot = document.getElementById('firebase-status-dot');
-            const text = document.getElementById('firebase-status-text');
-            const syncNote = document.getElementById('db-sync-note');
-            const modalDbStatus = document.getElementById('auth-modal-db-status');
-
-            if (dot && text) {
-                dot.className = connected
-                    ? 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse'
-                    : 'w-2 h-2 rounded-full bg-rose-500';
-                text.textContent = labelText || (connected ? 'Firebase متصل' : 'وضع محلي');
-            }
-            if (syncNote) {
-                syncNote.textContent = connected
-                    ? 'متصل ومزامن مع Firebase Realtime Database'
-                    : 'حفظ محلي نشط مع إعادة محاولة الاتصال بـ Firebase';
-            }
-            if (modalDbStatus) {
-                modalDbStatus.textContent = connected
-                    ? 'Connected: elsienystore-default-rtdb.firebaseio.com'
-                    : 'Fallback: elsienystore-default-rtdb.firebaseio.com';
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
             }
         }
 
-        // قراءة بيانات من Firebase Realtime Database
-        async function fetchFromFirebase(path) {
-            const cleanPath = path.replace(/^\/+/, '').replace(/\.json$/, '');
-            const url = `${FIREBASE_DB_URL}/${cleanPath}.json`;
-            const response = await fetch(url, { method: 'GET', cache: 'no-store' });
-            if (!response.ok) {
-                throw new Error(`Firebase GET failed (${response.status})`);
-            }
-            return await response.json();
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const styles = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all duration-300 ${styles[type] || styles.info}`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
         }
 
-        // كتابة بيانات إلى Firebase Realtime Database
-        async function putToFirebase(path, data) {
-            const cleanPath = path.replace(/^\/+/, '').replace(/\.json$/, '');
-            const url = `${FIREBASE_DB_URL}/${cleanPath}.json`;
-            const response = await fetch(url, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatPrice(price) {
+            const num = Number(price) || 0;
+            return `${num.toLocaleString('ar-EG', { minimumFractionDigits: num % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 })} ج.م`;
+        }
+
+        function sanitizePhoneForWhatsApp(phone) {
+            let digits = String(phone || DEFAULT_OWNER_WHATSAPP).replace(/\D/g, '');
+            if (!digits) digits = '201221192867';
+            if (digits.startsWith('00')) digits = digits.slice(2);
+            if (digits.startsWith('0') && digits.length === 11) {
+                digits = '2' + digits;
+            }
+            return digits;
+        }
+
+        function maskPhoneNumber(phone) {
+            const clean = String(phone || DEFAULT_OWNER_WHATSAPP).replace(/\s+/g, '');
+            if (clean.length <= 5) return clean;
+            return `${clean.slice(0, 4)}****${clean.slice(-3)}`;
+        }
+
+        function generateSixDigitOTP() {
+            const array = new Uint32Array(1);
+            window.crypto.getRandomValues(array);
+            return String(100000 + (array[0] % 900000));
+        }
+
+        function restoreAdminSession() {
+            const session = loadFromStorage(STORAGE_KEYS.ADMIN_SESSION, null);
+            if (session && session.verified && Number(session.expiresAt) > Date.now()) {
+                state.isAdminAuthenticated = true;
+            } else {
+                state.isAdminAuthenticated = false;
+                localStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+            }
+            updateAdminUI();
+        }
+
+        function grantAdminSession() {
+            state.isAdminAuthenticated = true;
+            saveToStorage(STORAGE_KEYS.ADMIN_SESSION, {
+                verified: true,
+                expiresAt: Date.now() + (1000 * 60 * 60 * 12)
             });
-            if (!response.ok) {
-                throw new Error(`Firebase PUT failed (${response.status})`);
-            }
-            return await response.json();
+            updateAdminUI();
         }
 
-        // تحميل البيانات المحلية كنسخة احتياطية فورية
-        function loadFromLocalStorage() {
-            try {
-                if (!localStorage.getItem('my_store_clean_init_v3')) {
-                    localStorage.removeItem('my_store_products');
-                    localStorage.removeItem('my_store_cart');
-                    localStorage.setItem('my_store_clean_init_v3', 'true');
-                }
-
-                const savedProducts = localStorage.getItem('my_store_products');
-                products = savedProducts ? JSON.parse(savedProducts) : [];
-
-                const savedCart = localStorage.getItem('my_store_cart');
-                cart = savedCart ? JSON.parse(savedCart) : [];
-
-                const savedSettings = localStorage.getItem('my_store_settings');
-                if (savedSettings) {
-                    const parsed = JSON.parse(savedSettings);
-                    storeSettings = { ...storeSettings, ...parsed };
-                }
-                if (!storeSettings.whatsapp) storeSettings.whatsapp = '01221192867';
-                if (!storeSettings.adminPassword) storeSettings.adminPassword = '753951';
-                localStorage.setItem('my_store_settings', JSON.stringify(storeSettings));
-
-                isAdminAuthenticated = sessionStorage.getItem('my_store_admin_auth') === 'true';
-            } catch (error) {
-                console.error('Error loading from localStorage:', error);
-                products = [];
-            }
+        function logoutAdmin() {
+            state.isAdminAuthenticated = false;
+            state.pendingOTP = null;
+            state.pendingOTPExpiresAt = 0;
+            localStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+            updateAdminUI();
+            showToast('تم قفل وضع المالك بنجاح', 'info');
         }
 
-        // مزامنة الإعدادات والمنتجات وحالة المالك من Firebase
-        async function syncAllFromFirebase() {
-            updateFirebaseStatusBadge(false, 'جاري الاتصال بـ Firebase...');
-            try {
-                const [remoteProducts, remoteSettings, remoteAuth] = await Promise.all([
-                    fetchFromFirebase('products').catch(() => null),
-                    fetchFromFirebase('settings').catch(() => null),
-                    fetchFromFirebase('ownerAuth').catch(() => null)
-                ]);
+        function updateAdminUI() {
+            const banner = document.getElementById('admin-banner');
+            const btnText = document.getElementById('admin-btn-text');
+            const btnIcon = document.getElementById('admin-btn-icon');
+            const heroCtaText = document.getElementById('hero-admin-cta-text');
 
-                if (remoteSettings && typeof remoteSettings === 'object') {
-                    storeSettings = {
-                        ...storeSettings,
-                        name: remoteSettings.name || storeSettings.name,
-                        whatsapp: remoteSettings.whatsapp || storeSettings.whatsapp,
-                        adminPassword: remoteSettings.adminPassword || storeSettings.adminPassword,
-                        otpWebhookUrl: typeof remoteSettings.otpWebhookUrl === 'string' ? remoteSettings.otpWebhookUrl : storeSettings.otpWebhookUrl,
-                        otpApiToken: typeof remoteSettings.otpApiToken === 'string' ? remoteSettings.otpApiToken : storeSettings.otpApiToken
-                    };
-                    localStorage.setItem('my_store_settings', JSON.stringify(storeSettings));
-                    applyStoreSettings();
-                } else {
-                    await putToFirebase('settings', {
-                        name: storeSettings.name,
-                        whatsapp: storeSettings.whatsapp,
-                        adminPassword: storeSettings.adminPassword,
-                        otpWebhookUrl: storeSettings.otpWebhookUrl || '',
-                        otpApiToken: storeSettings.otpApiToken || ''
-                    }).catch(() => {});
-                }
-
-                if (remoteProducts && typeof remoteProducts === 'object') {
-                    const list = Array.isArray(remoteProducts)
-                        ? remoteProducts.filter(Boolean)
-                        : Object.entries(remoteProducts).map(([key, item]) => ({
-                            id: item && item.id ? item.id : key,
-                            ...item
-                        }));
-                    products = list.filter(p => p && p.name && typeof p.price !== 'undefined');
-                    localStorage.setItem('my_store_products', JSON.stringify(products));
-                } else if (remoteProducts === null) {
-                    products = [];
-                    localStorage.setItem('my_store_products', JSON.stringify(products));
-                }
-
-                if (remoteAuth && typeof remoteAuth === 'object' && typeof remoteAuth.authenticated === 'boolean') {
-                    if (!remoteAuth.authenticated) {
-                        isAdminAuthenticated = false;
-                        sessionStorage.removeItem('my_store_admin_auth');
-                    }
-                }
-
-                updateFirebaseStatusBadge(true, 'Firebase متصل');
-                updateAdminUIState();
-                renderCategories();
-                renderProducts();
-                updateCartUI();
-            } catch (error) {
-                console.error('Firebase sync error:', error);
-                updateFirebaseStatusBadge(false, 'اتصال محدود بـ Firebase');
+            if (state.isAdminAuthenticated) {
+                banner?.classList.remove('hidden');
+                if (btnText) btnText.textContent = 'نشر منتج';
+                if (btnIcon) btnIcon.setAttribute('data-lucide', 'plus-circle');
+                if (heroCtaText) heroCtaText.textContent = 'إضافة منتج جديد';
+            } else {
+                banner?.classList.add('hidden');
+                if (btnText) btnText.textContent = 'دخول المالك';
+                if (btnIcon) btnIcon.setAttribute('data-lucide', 'lock');
+                if (heroCtaText) heroCtaText.textContent = 'بوابة المالك للنشر';
             }
-        }
 
-        // حفظ المنتجات محلياً ومزامنتها مع Firebase
-        async function saveProductsToStorage() {
-            try {
-                localStorage.setItem('my_store_products', JSON.stringify(products));
-                const productsMap = {};
-                products.forEach((prod, idx) => {
-                    const key = prod.id || `prod-${idx + 1}`;
-                    productsMap[key] = {
-                        id: key,
-                        name: prod.name,
-                        price: Number(prod.price),
-                        category: prod.category,
-                        image: prod.image || '',
-                        description: prod.description || '',
-                        createdAt: prod.createdAt || Date.now()
-                    };
-                });
-                await putToFirebase('products', Object.keys(productsMap).length > 0 ? productsMap : null);
-                updateFirebaseStatusBadge(true, 'Firebase متصل');
-            } catch (err) {
-                console.error('Failed to sync products to Firebase:', err);
-                updateFirebaseStatusBadge(false, 'تعذر مزامنة المنتجات');
-            }
-        }
-
-        // مزامنة حالة دخول المالك مع Firebase
-        async function syncOwnerAuthToFirebase(authenticated) {
-            try {
-                await putToFirebase('ownerAuth', {
-                    authenticated: Boolean(authenticated),
-                    updatedAt: new Date().toISOString()
-                });
-            } catch (err) {
-                console.warn('Could not sync ownerAuth to Firebase:', err);
-            }
-        }
-
-        // تهيئة الصفحة عند التحميل
-        document.addEventListener('DOMContentLoaded', async () => {
-            loadFromLocalStorage();
-            initDarkMode();
-            document.getElementById('current-year').textContent = new Date().getFullYear();
-            applyStoreSettings();
-            updateAdminUIState();
-            renderCategories();
             renderProducts();
-            updateCartUI();
-            lucide.createIcons();
-            await syncAllFromFirebase();
-        });
+            refreshIcons();
+        }
 
-        // =====================================================================
-        // نظام الحماية والتحقق المزدوج للمالك (كلمة مرور + إرسال تلقائي لواتساب)
-        // =====================================================================
         function handleAdminButtonClick() {
-            if (isAdminAuthenticated) {
+            if (state.isAdminAuthenticated) {
                 openProductModal();
             } else {
                 openAuthModal();
             }
         }
 
+        function syncWebhookInputsInAuthModal() {
+            const urlInput = document.getElementById('auth-webhook-url-input');
+            const tokenInput = document.getElementById('auth-webhook-token-input');
+            const badge = document.getElementById('auth-webhook-badge');
+
+            const currentUrl = (state.settings.otpWebhookUrl || DEFAULT_WEBHOOK_URL).trim();
+            if (urlInput) urlInput.value = currentUrl;
+            if (tokenInput) tokenInput.value = state.settings.otpApiToken || '';
+
+            if (badge) {
+                badge.textContent = 'مفعل';
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+            }
+        }
+
+        async function saveWebhookFromAuthModal() {
+            const urlInput = document.getElementById('auth-webhook-url-input');
+            const tokenInput = document.getElementById('auth-webhook-token-input');
+            const nextUrl = (urlInput?.value || '').trim() || DEFAULT_WEBHOOK_URL;
+            const nextToken = (tokenInput?.value || '').trim();
+
+            state.settings = normalizeSettings({
+                ...state.settings,
+                otpWebhookUrl: nextUrl,
+                otpApiToken: nextToken
+            });
+
+            saveToStorage(STORAGE_KEYS.SETTINGS, state.settings);
+            syncWebhookInputsInAuthModal();
+
+            try {
+                await syncSettingsToFirebase(state.settings);
+                showToast('تم حفظ ومزامنة رابط الويبهوك في قاعدة البيانات', 'success');
+            } catch (err) {
+                showToast('تم حفظ الرابط محلياً وتعذرت المزامنة السحابية', 'info');
+            }
+        }
+
         function openAuthModal() {
             const modal = document.getElementById('auth-modal');
-            document.getElementById('admin-password-input').value = '';
-            document.getElementById('admin-otp-input').value = '';
+            if (!modal) return;
             backToPasswordStep();
+            syncWebhookInputsInAuthModal();
+            const passInput = document.getElementById('admin-password-input');
+            if (passInput) passInput.value = '';
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            lucide.createIcons();
+            setTimeout(() => passInput?.focus(), 80);
+            refreshIcons();
         }
 
         function closeAuthModal() {
             const modal = document.getElementById('auth-modal');
+            if (!modal) return;
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
         function backToPasswordStep() {
-            document.getElementById('auth-step-1').classList.remove('hidden');
-            document.getElementById('auth-step-2').classList.add('hidden');
-            document.getElementById('step-indicator-2').classList.replace('bg-primary-600', 'bg-slate-200');
-            document.getElementById('step-indicator-2').classList.add('dark:bg-slate-700');
-            generatedOTP = null;
-            otpExpiresAt = 0;
+            document.getElementById('auth-step-1')?.classList.remove('hidden');
+            document.getElementById('auth-step-2')?.classList.add('hidden');
+            document.getElementById('step-indicator-1')?.classList.replace('bg-slate-200', 'bg-primary-600');
+            document.getElementById('step-indicator-2')?.classList.replace('bg-emerald-600', 'bg-slate-200');
         }
 
-        // إرسال الكود تلقائياً عبر Webhook دون عرضه أو فتح رابط مكشوف
-        async function dispatchAutomaticWhatsAppOTP(otpCode) {
+        function switchToOTPStep() {
+            document.getElementById('auth-step-1')?.classList.add('hidden');
+            document.getElementById('auth-step-2')?.classList.remove('hidden');
+            document.getElementById('step-indicator-2')?.classList.replace('bg-slate-200', 'bg-emerald-600');
+
+            const maskedEl = document.getElementById('masked-whatsapp-display');
+            if (maskedEl) maskedEl.textContent = maskPhoneNumber(state.settings.whatsapp);
+
+            const otpInput = document.getElementById('admin-otp-input');
+            if (otpInput) {
+                otpInput.value = '';
+                setTimeout(() => otpInput.focus(), 80);
+            }
+            refreshIcons();
+        }
+
+        async function dispatchOTPToWhatsAppAutomatically(otpCode) {
             const statusEl = document.getElementById('otp-delivery-status');
-            const internationalPhone = formatInternationalWhatsApp(storeSettings.whatsapp);
-            const messageText = `كود تفعيل الدخول لإدارة (${storeSettings.name}): ${otpCode} (صالح لمدة 5 دقائق)`;
-
-            // حفظ طلب التحقق في قاعدة البيانات لتسجيل وقت الإصدار دون كشف الكود في الواجهة
-            try {
-                await putToFirebase('otpRequests/latest', {
-                    phone: internationalPhone,
-                    requestedAt: new Date().toISOString(),
-                    expiresAt: otpExpiresAt
-                });
-            } catch (e) {
-                console.warn('Could not log OTP request to Firebase:', e);
-            }
-
-            if (storeSettings.otpWebhookUrl && storeSettings.otpWebhookUrl.trim() !== '') {
-                try {
-                    const headers = { 'Content-Type': 'application/json' };
-                    if (storeSettings.otpApiToken && storeSettings.otpApiToken.trim() !== '') {
-                        headers['Authorization'] = storeSettings.otpApiToken.trim().startsWith('Bearer ')
-                            ? storeSettings.otpApiToken.trim()
-                            : `Bearer ${storeSettings.otpApiToken.trim()}`;
-                    }
-
-                    const res = await fetch(storeSettings.otpWebhookUrl.trim(), {
-                        method: 'POST',
-                        headers,
-                        body: JSON.stringify({
-                            phone: internationalPhone,
-                            rawPhone: storeSettings.whatsapp,
-                            otp: otpCode,
-                            storeName: storeSettings.name,
-                            message: messageText
-                        })
-                    });
-
-                    if (res.ok) {
-                        if (statusEl) {
-                            statusEl.textContent = 'تم إرسال كود التفعيل تلقائياً إلى واتساب المالك. أدخل الكود المكون من 6 أرقام.';
-                        }
-                        showToast('تم إرسال كود التفعيل تلقائياً إلى واتساب.', 'success');
-                        return;
-                    }
-                    throw new Error(`Webhook status ${res.status}`);
-                } catch (err) {
-                    console.error('Automatic OTP webhook error:', err);
-                    if (statusEl) {
-                        statusEl.textContent = 'تعذر الوصول التلقائي لرابط Webhook. تحقق من إعدادات Webhook في إعدادات الأمان.';
-                    }
-                    showToast('تعذر الإرسال التلقائي عبر Webhook. راجع إعدادات الأمان.', 'danger');
-                    return;
-                }
-            }
+            const targetPhone = sanitizePhoneForWhatsApp(state.settings.whatsapp);
+            const webhookUrl = (state.settings.otpWebhookUrl || DEFAULT_WEBHOOK_URL).trim();
+            const apiToken = (state.settings.otpApiToken || '').trim();
+            const messageText = `كود تفعيل دخول مالك متجر (${state.settings.name}) هو: ${otpCode}\nصالح لمدة 5 دقائق.`;
 
             if (statusEl) {
-                statusEl.textContent = 'لم يتم ضبط رابط Webhook بعد. أضفه من "إعدادات الأمان" بعد الدخول أو عبر Firebase ليصل الكود تلقائياً لواتساب.';
+                statusEl.textContent = `جاري الإرسال التلقائي إلى ${maskPhoneNumber(state.settings.whatsapp)}...`;
             }
-            showToast('اضبط رابط Webhook للإرسال التلقائي إلى واتساب.', 'info');
+
+            try {
+                const headers = { 'Content-Type': 'application/json' };
+                if (apiToken) {
+                    headers['Authorization'] = apiToken.toLowerCase().startsWith('bearer ') ? apiToken : `Bearer ${apiToken}`;
+                }
+
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify({
+                        phone: targetPhone,
+                        rawPhone: state.settings.whatsapp || DEFAULT_OWNER_WHATSAPP,
+                        otp: otpCode,
+                        storeName: state.settings.name,
+                        message: messageText
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                if (statusEl) {
+                    statusEl.textContent = `تم إرسال كود التفعيل تلقائياً إلى واتساب (${maskPhoneNumber(state.settings.whatsapp)}).`;
+                }
+                showToast('تم إرسال كود التفعيل تلقائياً إلى واتساب', 'success');
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.textContent = `تعذر التأكد التلقائي من الإرسال (${err.message || 'خطأ في الاتصال'}). راجع واتساب أو أعد الإرسال.`;
+                }
+                showToast('حدثت مشكلة أثناء الإرسال التلقائي عبر الويبهوك', 'error');
+            }
         }
 
         async function verifyAdminPassword(event) {
             event.preventDefault();
-            const enteredPass = document.getElementById('admin-password-input').value;
-            if (enteredPass !== storeSettings.adminPassword) {
-                showToast('كلمة المرور غير صحيحة.', 'danger');
+            const input = document.getElementById('admin-password-input');
+            const enteredPassword = (input?.value || '').trim();
+            const expectedPassword = (state.settings.adminPassword || DEFAULT_SETTINGS.adminPassword).trim();
+
+            if (enteredPassword !== expectedPassword) {
+                showToast('كلمة مرور المالك غير صحيحة', 'error');
+                input?.focus();
                 return;
             }
 
-            generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
-            otpExpiresAt = Date.now() + 5 * 60 * 1000;
+            state.pendingOTP = generateSixDigitOTP();
+            state.pendingOTPExpiresAt = Date.now() + (1000 * 60 * 5);
 
-            const phone = storeSettings.whatsapp || '01221192867';
-            const masked = phone.length > 6 ? phone.slice(0, 4) + '****' + phone.slice(-3) : phone;
-            document.getElementById('masked-whatsapp-display').textContent = masked;
-            document.getElementById('otp-delivery-status').textContent = 'جاري إرسال كود التفعيل تلقائياً إلى واتساب...';
-
-            document.getElementById('auth-step-1').classList.add('hidden');
-            document.getElementById('auth-step-2').classList.remove('hidden');
-            document.getElementById('step-indicator-2').classList.replace('bg-slate-200', 'bg-primary-600');
-            document.getElementById('step-indicator-2').classList.remove('dark:bg-slate-700');
-            lucide.createIcons();
-
-            await dispatchAutomaticWhatsAppOTP(generatedOTP);
+            switchToOTPStep();
+            await dispatchOTPToWhatsAppAutomatically(state.pendingOTP);
         }
 
         async function resendAutomaticOTP() {
-            if (!isAdminAuthenticated && document.getElementById('auth-step-2').classList.contains('hidden')) return;
-            generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
-            otpExpiresAt = Date.now() + 5 * 60 * 1000;
-            document.getElementById('admin-otp-input').value = '';
-            document.getElementById('otp-delivery-status').textContent = 'جاري إعادة إرسال كود التفعيل تلقائياً...';
-            await dispatchAutomaticWhatsAppOTP(generatedOTP);
+            if (!state.pendingOTP || Date.now() > state.pendingOTPExpiresAt) {
+                state.pendingOTP = generateSixDigitOTP();
+                state.pendingOTPExpiresAt = Date.now() + (1000 * 60 * 5);
+            }
+            await dispatchOTPToWhatsAppAutomatically(state.pendingOTP);
         }
 
         function verifyWhatsAppOTP(event) {
             event.preventDefault();
-            const enteredOTP = document.getElementById('admin-otp-input').value.trim();
+            const otpInput = document.getElementById('admin-otp-input');
+            const enteredOTP = (otpInput?.value || '').trim();
 
-            if (!generatedOTP || Date.now() > otpExpiresAt) {
-                showToast('انتهت صلاحية الكود. أعد إدخال كلمة المرور لطلب كود جديد.', 'danger');
+            if (!state.pendingOTP || Date.now() > state.pendingOTPExpiresAt) {
+                showToast('انتهت صلاحية كود التفعيل، أعد الإرسال التلقائي', 'error');
                 return;
             }
 
-            if (enteredOTP !== generatedOTP) {
-                showToast('كود التفعيل غير صحيح.', 'danger');
+            if (enteredOTP !== state.pendingOTP) {
+                showToast('كود التفعيل غير صحيح، تحقق من رسالة واتساب', 'error');
+                otpInput?.focus();
                 return;
             }
 
-            isAdminAuthenticated = true;
-            sessionStorage.setItem('my_store_admin_auth', 'true');
-            syncOwnerAuthToFirebase(true);
-            generatedOTP = null;
-            otpExpiresAt = 0;
+            state.pendingOTP = null;
+            state.pendingOTPExpiresAt = 0;
+            grantAdminSession();
             closeAuthModal();
-            updateAdminUIState();
-            renderProducts();
-            showToast('تم تأكيد هويتك بنجاح. يمكنك الآن نشر وتعديل المنتجات.', 'success');
+            showToast('تم التحقق بنجاح! يمكنك الآن نشر وتعديل المنتجات', 'success');
+            openProductModal();
         }
 
-        async function logoutAdmin() {
-            isAdminAuthenticated = false;
-            sessionStorage.removeItem('my_store_admin_auth');
-            await syncOwnerAuthToFirebase(false);
-            updateAdminUIState();
-            renderProducts();
-            showToast('تم قفل صلاحيات النشر وتسجيل الخروج.', 'info');
-        }
-
-        function updateAdminUIState() {
-            const banner = document.getElementById('admin-banner');
-            const btn = document.getElementById('admin-toggle-btn');
-            const btnText = document.getElementById('admin-btn-text');
-            const btnIcon = document.getElementById('admin-btn-icon');
-            const heroCtaText = document.getElementById('hero-admin-cta-text');
-
-            if (isAdminAuthenticated) {
-                banner.classList.remove('hidden');
-                btn.classList.add('bg-emerald-500/10', 'border-emerald-500/40', 'text-emerald-700', 'dark:text-emerald-300');
-                btnText.textContent = 'نشر منتج جديد';
-                btnIcon.setAttribute('data-lucide', 'plus-circle');
-                heroCtaText.textContent = 'نشر منتج جديد الآن';
-            } else {
-                banner.classList.add('hidden');
-                btn.classList.remove('bg-emerald-500/10', 'border-emerald-500/40', 'text-emerald-700', 'dark:text-emerald-300');
-                btnText.textContent = 'دخول المالك';
-                btnIcon.setAttribute('data-lucide', 'lock');
-                heroCtaText.textContent = 'بوابة المالك للنشر';
-            }
-            lucide.createIcons();
-        }
-
-        // =====================================================================
-        // التصفية والبحث والترتيب وعرض المنتجات
-        // =====================================================================
-        function renderCategories() {
-            const container = document.getElementById('category-filters');
-            const categories = ['الكل', ...new Set(products.map(p => (p.category || '').trim()).filter(Boolean))];
-            if (!categories.includes(currentCategory)) {
-                currentCategory = 'الكل';
-            }
-            container.innerHTML = categories.map(cat => {
-                const isActive = currentCategory === cat;
-                const activeClasses = isActive
-                    ? 'bg-primary-600 text-white shadow-glow border-primary-600'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-primary-500';
-                return `<button onclick="selectCategory('${escapeHTML(cat)}')"
-                    class="px-4 py-2 rounded-2xl border text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${activeClasses}">
-                    ${escapeHTML(cat)}
-                </button>`;
-            }).join('');
-        }
-
-        function selectCategory(category) {
-            currentCategory = category;
-            renderCategories();
-            renderProducts();
-        }
-
-        function handleSearch(value) {
-            searchQuery = value.trim().toLowerCase();
-            const dInput = document.getElementById('search-input-desktop');
-            const mInput = document.getElementById('search-input-mobile');
-            if (dInput && dInput.value !== value) dInput.value = value;
-            if (mInput && mInput.value !== value) mInput.value = value;
-            renderProducts();
-        }
-
-        function handleSort(value) {
-            sortBy = value;
-            renderProducts();
-        }
-
-        function resetFilters() {
-            currentCategory = 'الكل';
-            searchQuery = '';
-            sortBy = 'newest';
-            document.getElementById('search-input-desktop').value = '';
-            document.getElementById('search-input-mobile').value = '';
-            document.getElementById('sort-select').value = 'newest';
-            renderCategories();
-            renderProducts();
-        }
-
-        function renderProducts() {
-            const grid = document.getElementById('products-grid');
-            const emptyState = document.getElementById('empty-state');
-
-            let filtered = products.filter(product => {
-                const matchesCat = currentCategory === 'الكل' || product.category === currentCategory;
-                const matchesSearch = !searchQuery
-                    || (product.name || '').toLowerCase().includes(searchQuery)
-                    || (product.description || '').toLowerCase().includes(searchQuery)
-                    || (product.category || '').toLowerCase().includes(searchQuery);
-                return matchesCat && matchesSearch;
-            });
-
-            if (sortBy === 'price-asc') {
-                filtered.sort((a, b) => Number(a.price) - Number(b.price));
-            } else if (sortBy === 'price-desc') {
-                filtered.sort((a, b) => Number(b.price) - Number(a.price));
-            } else {
-                filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            }
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-
-                const titleEl = document.getElementById('empty-state-title');
-                const descEl = document.getElementById('empty-state-desc');
-                const actionsEl = document.getElementById('empty-state-actions');
-
-                if (products.length === 0) {
-                    titleEl.textContent = 'المتجر فارغ حالياً (بانتظار نشر منتجاتك)';
-                    descEl.textContent = isAdminAuthenticated
-                        ? 'أنت مسجل الدخول كمالك للمتجر. اضغط على زر نشر منتج جديد لإضافة أول منتج.'
-                        : 'النشر والتعديل متاح للمالك فقط عبر كلمة المرور وكود التحقق.';
-                    actionsEl.innerHTML = isAdminAuthenticated
-                        ? `<button onclick="openProductModal()" class="px-5 py-2.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold">نشر منتج جديد</button>`
-                        : `<button onclick="openAuthModal()" class="px-5 py-2.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold">دخول المالك</button>`;
-                } else {
-                    titleEl.textContent = 'لا توجد منتجات مطابقة';
-                    descEl.textContent = 'جرّب كلمات بحث أخرى أو اعرض جميع الفئات.';
-                    actionsEl.innerHTML = `<button onclick="resetFilters()" class="px-5 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold">عرض جميع المنتجات</button>`;
-                }
-                lucide.createIcons();
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map(product => {
-                const fallbackUrl = getFallbackImage(product.name);
-                const imgSrc = product.image && product.image.trim() !== '' ? product.image : fallbackUrl;
-
-                const ownerControls = isAdminAuthenticated
-                    ? `<div class="flex items-center gap-1.5 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-                        <button onclick="openProductModal('${escapeHTML(product.id)}')"
-                            class="flex-1 py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
-                            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
-                            <span>تعديل</span>
-                        </button>
-                        <button onclick="deleteProduct('${escapeHTML(product.id)}')"
-                            class="py-2 px-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            <span>حذف</span>
-                        </button>
-                    </div>`
-                    : '';
-
-                return `<article class="group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-soft hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
-                    <div class="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                        <img src="${escapeHTML(imgSrc)}" alt="${escapeHTML(product.name)}"
-                            onerror="this.onerror=null;this.src='${fallbackUrl}';"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-[11px] font-bold text-slate-700 dark:text-slate-200 shadow-sm">
-                            ${escapeHTML(product.category || 'عام')}
-                        </span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white line-clamp-1 mb-1.5">${escapeHTML(product.name)}</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed mb-4">${escapeHTML(product.description || '')}</p>
-                        </div>
-                        <div>
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-base font-extrabold text-primary-600 dark:text-indigo-400">${formatPrice(product.price)}</span>
-                                <button onclick="addToCart('${escapeHTML(product.id)}')"
-                                    class="px-3.5 py-2 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold flex items-center gap-1.5 transition-all">
-                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                    <span>أضف للسلة</span>
-                                </button>
-                            </div>
-                            ${ownerControls}
-                        </div>
-                    </div>
-                </article>`;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        // =====================================================================
-        // إدارة المنتجات (للمالك فقط)
-        // =====================================================================
         function openProductModal(productId = null) {
-            if (!isAdminAuthenticated) {
+            if (!state.isAdminAuthenticated) {
                 openAuthModal();
                 return;
             }
 
             const modal = document.getElementById('product-modal');
-            const titleEl = document.getElementById('product-modal-title');
-            document.getElementById('product-form').reset();
-            uploadedImageBase64 = '';
-            document.getElementById('product-image-preview-wrap').classList.add('hidden');
-            document.getElementById('product-image-preview').src = '';
+            const title = document.getElementById('product-modal-title');
+            const form = document.getElementById('product-form');
+            form?.reset();
+            state.currentProductImageData = '';
+            updateImagePreview('');
 
             if (productId) {
-                const prod = products.find(p => p.id === productId);
-                if (!prod) return;
-                titleEl.textContent = 'تعديل المنتج';
-                document.getElementById('product-id-input').value = prod.id;
-                document.getElementById('product-name-input').value = prod.name;
-                document.getElementById('product-price-input').value = prod.price;
-                document.getElementById('product-category-input').value = prod.category;
-                document.getElementById('product-desc-input').value = prod.description || '';
+                const product = state.products.find(p => String(p.id) === String(productId));
+                if (!product) return;
+                if (title) title.textContent = 'تعديل المنتج';
+                document.getElementById('product-id-input').value = product.id;
+                document.getElementById('product-name-input').value = product.name || '';
+                document.getElementById('product-price-input').value = product.price ?? '';
+                document.getElementById('product-category-input').value = product.category || '';
+                document.getElementById('product-desc-input').value = product.description || '';
 
-                if (prod.image && prod.image.startsWith('data:image')) {
-                    uploadedImageBase64 = prod.image;
-                    setImagePreview(prod.image);
-                } else if (prod.image) {
-                    document.getElementById('product-image-url').value = prod.image;
-                    setImagePreview(prod.image);
+                if (product.image) {
+                    if (String(product.image).startsWith('data:image')) {
+                        state.currentProductImageData = product.image;
+                    } else {
+                        document.getElementById('product-image-url').value = product.image;
+                    }
+                    updateImagePreview(product.image);
                 }
             } else {
-                titleEl.textContent = 'نشر منتج جديد';
+                if (title) title.textContent = 'نشر منتج جديد';
                 document.getElementById('product-id-input').value = '';
             }
 
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
+            modal?.classList.remove('hidden');
+            modal?.classList.add('flex');
+            refreshIcons();
         }
 
         function closeProductModal() {
             const modal = document.getElementById('product-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            modal?.classList.add('hidden');
+            modal?.classList.remove('flex');
         }
 
-        function setImagePreview(src) {
+        function handleImageFileUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            if (file.size > 1.5 * 1024 * 1024) {
+                showToast('حجم الصورة كبير، يُفضل اختيار صورة أقل من 1.5 ميجابايت', 'info');
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const dataUrl = e.target?.result || '';
+                state.currentProductImageData = dataUrl;
+                const urlInput = document.getElementById('product-image-url');
+                if (urlInput) urlInput.value = '';
+                updateImagePreview(dataUrl);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleImageUrlChange(url) {
+            const trimmed = (url || '').trim();
+            if (trimmed) {
+                state.currentProductImageData = '';
+            }
+            updateImagePreview(trimmed);
+        }
+
+        function clearProductImage() {
+            state.currentProductImageData = '';
+            const fileInput = document.getElementById('product-image-file');
+            const urlInput = document.getElementById('product-image-url');
+            if (fileInput) fileInput.value = '';
+            if (urlInput) urlInput.value = '';
+            updateImagePreview('');
+        }
+
+        function updateImagePreview(src) {
             const wrap = document.getElementById('product-image-preview-wrap');
             const img = document.getElementById('product-image-preview');
-            if (src && src.trim() !== '') {
+            if (!wrap || !img) return;
+
+            if (src) {
                 img.src = src;
                 wrap.classList.remove('hidden');
             } else {
@@ -1254,303 +1100,507 @@
             }
         }
 
-        function handleImageFileUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                uploadedImageBase64 = e.target.result || '';
-                document.getElementById('product-image-url').value = '';
-                setImagePreview(uploadedImageBase64);
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handleImageUrlChange(url) {
-            const trimmed = (url || '').trim();
-            if (trimmed) {
-                uploadedImageBase64 = '';
-                const fileInput = document.getElementById('product-image-file');
-                if (fileInput) fileInput.value = '';
-                setImagePreview(trimmed);
-            } else if (!uploadedImageBase64) {
-                setImagePreview('');
-            }
-        }
-
-        function clearProductImage() {
-            uploadedImageBase64 = '';
-            document.getElementById('product-image-url').value = '';
-            const fileInput = document.getElementById('product-image-file');
-            if (fileInput) fileInput.value = '';
-            setImagePreview('');
-        }
-
         async function handleProductSubmit(event) {
             event.preventDefault();
-            if (!isAdminAuthenticated) {
-                showToast('غير مصرح لك بالنشر.', 'danger');
+            if (!state.isAdminAuthenticated) {
+                openAuthModal();
                 return;
             }
 
-            const idInput = document.getElementById('product-id-input').value.trim();
+            const idInput = document.getElementById('product-id-input').value;
             const name = document.getElementById('product-name-input').value.trim();
             const price = parseFloat(document.getElementById('product-price-input').value);
             const category = document.getElementById('product-category-input').value.trim();
             const description = document.getElementById('product-desc-input').value.trim();
-            const urlInput = document.getElementById('product-image-url').value.trim();
-            const finalImage = uploadedImageBase64 || urlInput || '';
+            const urlVal = document.getElementById('product-image-url').value.trim();
+            const image = state.currentProductImageData || urlVal || '';
 
             if (!name || isNaN(price) || price <= 0 || !category) {
-                showToast('يرجى إدخال بيانات المنتج بشكل صحيح.', 'danger');
+                showToast('يرجى إدخال بيانات المنتج بشكل صحيح', 'error');
                 return;
             }
 
             if (idInput) {
-                const idx = products.findIndex(p => p.id === idInput);
+                const idx = state.products.findIndex(p => String(p.id) === String(idInput));
                 if (idx !== -1) {
-                    products[idx] = {
-                        ...products[idx],
+                    state.products[idx] = {
+                        ...state.products[idx],
                         name,
                         price,
                         category,
                         description,
-                        image: finalImage
+                        image,
+                        updatedAt: Date.now()
                     };
                 }
             } else {
-                products.unshift({
-                    id: 'prod-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                const newProduct = {
+                    id: `prod_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
                     name,
                     price,
                     category,
                     description,
-                    image: finalImage,
+                    image,
                     createdAt: Date.now()
-                });
+                };
+                state.products.unshift(newProduct);
             }
 
-            await saveProductsToStorage();
-            renderCategories();
+            saveToStorage(STORAGE_KEYS.PRODUCTS, state.products);
+            renderCategoryFilters();
             renderProducts();
             closeProductModal();
-            showToast(idInput ? 'تم تحديث المنتج ومزامنته مع قاعدة البيانات.' : 'تم نشر المنتج وحفظه في قاعدة البيانات.', 'success');
+
+            try {
+                await syncAllProductsToFirebase(state.products);
+                showToast('تم حفظ ونشر المنتج في قاعدة البيانات بنجاح', 'success');
+            } catch (err) {
+                showToast('تم الحفظ محلياً وتعذرت مزامنة Firebase', 'info');
+            }
         }
 
         async function deleteProduct(productId) {
-            if (!isAdminAuthenticated) return;
-            products = products.filter(p => p.id !== productId);
-            cart = cart.filter(item => item.id !== productId);
-            localStorage.setItem('my_store_cart', JSON.stringify(cart));
-            await saveProductsToStorage();
-            renderCategories();
+            if (!state.isAdminAuthenticated) {
+                openAuthModal();
+                return;
+            }
+
+            state.products = state.products.filter(p => String(p.id) !== String(productId));
+            state.cart = state.cart.filter(item => String(item.id) !== String(productId));
+
+            saveToStorage(STORAGE_KEYS.PRODUCTS, state.products);
+            saveToStorage(STORAGE_KEYS.CART, state.cart);
+
+            renderCategoryFilters();
             renderProducts();
-            updateCartUI();
-            showToast('تم حذف المنتج.', 'info');
+            renderCart();
+
+            try {
+                await syncAllProductsToFirebase(state.products);
+                showToast('تم حذف المنتج من المتجر وقاعدة البيانات', 'success');
+            } catch (err) {
+                showToast('تم الحذف محلياً وتعذرت مزامنة Firebase', 'info');
+            }
         }
 
-        // =====================================================================
-        // إعدادات المتجر والأمان (للمالك فقط)
-        // =====================================================================
-        function openStoreSettingsModal() {
-            if (!isAdminAuthenticated) return;
-            document.getElementById('setting-store-name').value = storeSettings.name || '';
-            document.getElementById('setting-whatsapp').value = storeSettings.whatsapp || '01221192867';
-            document.getElementById('setting-new-password').value = '';
-            document.getElementById('setting-otp-webhook').value = storeSettings.otpWebhookUrl || '';
-            document.getElementById('setting-otp-token').value = storeSettings.otpApiToken || '';
+        function applyStoreSettingsToUI() {
+            const storeName = state.settings.name || DEFAULT_SETTINGS.name;
+            document.title = storeName;
+            const brandEl = document.getElementById('store-brand-name');
+            const heroTitleEl = document.getElementById('hero-title');
+            const footerNameEl = document.getElementById('footer-store-name');
+            const yearEl = document.getElementById('current-year');
 
+            if (brandEl) brandEl.textContent = storeName;
+            if (heroTitleEl) heroTitleEl.textContent = `أهلاً بك في ${storeName}`;
+            if (footerNameEl) footerNameEl.textContent = storeName;
+            if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        function openStoreSettingsModal() {
+            if (!state.isAdminAuthenticated) {
+                openAuthModal();
+                return;
+            }
             const modal = document.getElementById('settings-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
+            document.getElementById('setting-store-name').value = state.settings.name || DEFAULT_SETTINGS.name;
+            document.getElementById('setting-whatsapp').value = state.settings.whatsapp || DEFAULT_OWNER_WHATSAPP;
+            document.getElementById('setting-new-password').value = '';
+            document.getElementById('setting-otp-webhook-url').value = state.settings.otpWebhookUrl || DEFAULT_WEBHOOK_URL;
+            document.getElementById('setting-otp-api-token').value = state.settings.otpApiToken || '';
+
+            modal?.classList.remove('hidden');
+            modal?.classList.add('flex');
+            refreshIcons();
         }
 
         function closeStoreSettingsModal() {
             const modal = document.getElementById('settings-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            modal?.classList.add('hidden');
+            modal?.classList.remove('flex');
         }
 
         async function saveStoreSettings(event) {
             event.preventDefault();
-            if (!isAdminAuthenticated) return;
-
-            storeSettings.name = document.getElementById('setting-store-name').value.trim() || 'متجري الخاص';
-            storeSettings.whatsapp = document.getElementById('setting-whatsapp').value.trim() || '01221192867';
-            const newPass = document.getElementById('setting-new-password').value.trim();
-            if (newPass) {
-                storeSettings.adminPassword = newPass;
+            if (!state.isAdminAuthenticated) {
+                openAuthModal();
+                return;
             }
-            storeSettings.otpWebhookUrl = document.getElementById('setting-otp-webhook').value.trim();
-            storeSettings.otpApiToken = document.getElementById('setting-otp-token').value.trim();
 
-            localStorage.setItem('my_store_settings', JSON.stringify(storeSettings));
+            const name = document.getElementById('setting-store-name').value.trim() || DEFAULT_SETTINGS.name;
+            const whatsapp = document.getElementById('setting-whatsapp').value.trim() || DEFAULT_OWNER_WHATSAPP;
+            const newPassword = document.getElementById('setting-new-password').value.trim();
+            const otpWebhookUrl = document.getElementById('setting-otp-webhook-url').value.trim() || DEFAULT_WEBHOOK_URL;
+            const otpApiToken = document.getElementById('setting-otp-api-token').value.trim();
+
+            state.settings = normalizeSettings({
+                ...state.settings,
+                name,
+                whatsapp,
+                adminPassword: newPassword ? newPassword : state.settings.adminPassword,
+                otpWebhookUrl,
+                otpApiToken
+            });
+
+            saveToStorage(STORAGE_KEYS.SETTINGS, state.settings);
+            applyStoreSettingsToUI();
+            syncWebhookInputsInAuthModal();
+            closeStoreSettingsModal();
 
             try {
-                await putToFirebase('settings', {
-                    name: storeSettings.name,
-                    whatsapp: storeSettings.whatsapp,
-                    adminPassword: storeSettings.adminPassword,
-                    otpWebhookUrl: storeSettings.otpWebhookUrl || '',
-                    otpApiToken: storeSettings.otpApiToken || '',
-                    updatedAt: new Date().toISOString()
-                });
-                updateFirebaseStatusBadge(true, 'Firebase متصل');
+                await syncSettingsToFirebase(state.settings);
+                showToast('تم حفظ إعدادات المتجر والويبهوك في قاعدة البيانات', 'success');
             } catch (err) {
-                console.error('Failed to sync settings:', err);
-                updateFirebaseStatusBadge(false, 'تعذر مزامنة الإعدادات');
+                showToast('تم الحفظ محلياً وتعذرت مزامنة Firebase', 'info');
+            }
+        }
+
+        function handleSearch(query) {
+            state.searchQuery = (query || '').trim().toLowerCase();
+            const desktopInput = document.getElementById('search-input-desktop');
+            const mobileInput = document.getElementById('search-input-mobile');
+            if (desktopInput && desktopInput.value !== query) desktopInput.value = query;
+            if (mobileInput && mobileInput.value !== query) mobileInput.value = query;
+            renderProducts();
+        }
+
+        function handleCategorySelect(category) {
+            state.selectedCategory = category;
+            renderCategoryFilters();
+            renderProducts();
+        }
+
+        function handleSort(sortValue) {
+            state.sortBy = sortValue;
+            renderProducts();
+        }
+
+        function renderCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            if (!container) return;
+
+            const categoriesSet = new Set(['الكل']);
+            state.products.forEach(p => {
+                if (p && p.category && p.category.trim()) {
+                    categoriesSet.add(p.category.trim());
+                }
+            });
+
+            if (!categoriesSet.has(state.selectedCategory)) {
+                state.selectedCategory = 'الكل';
             }
 
-            applyStoreSettings();
-            closeStoreSettingsModal();
-            showToast('تم حفظ الإعدادات ومزامنتها مع قاعدة البيانات.', 'success');
+            container.innerHTML = Array.from(categoriesSet).map(cat => {
+                const active = state.selectedCategory === cat;
+                return `
+                    <button onclick="handleCategorySelect('${escapeHtml(cat)}')"
+                        class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+                            active
+                                ? 'bg-primary-600 text-white shadow-glow'
+                                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-primary-500'
+                        }">
+                        ${escapeHtml(cat)}
+                    </button>
+                `;
+            }).join('');
         }
 
-        // =====================================================================
-        // سلة التسوق وإرسال الطلب عبر واتساب
-        // =====================================================================
-        function openCartDrawer() {
-            document.getElementById('cart-drawer').classList.remove('hidden');
-            updateCartUI();
-            lucide.createIcons();
+        function getFilteredAndSortedProducts() {
+            let list = [...state.products];
+
+            if (state.selectedCategory !== 'الكل') {
+                list = list.filter(p => (p.category || '').trim() === state.selectedCategory);
+            }
+
+            if (state.searchQuery) {
+                list = list.filter(p => {
+                    const hay = `${p.name || ''} ${p.category || ''} ${p.description || ''}`.toLowerCase();
+                    return hay.includes(state.searchQuery);
+                });
+            }
+
+            if (state.sortBy === 'price-asc') {
+                list.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+            } else if (state.sortBy === 'price-desc') {
+                list.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+            } else {
+                list.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+            }
+
+            return list;
         }
 
-        function closeCartDrawer() {
-            document.getElementById('cart-drawer').classList.add('hidden');
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const emptyTitle = document.getElementById('empty-state-title');
+            const emptyDesc = document.getElementById('empty-state-desc');
+            const emptyActions = document.getElementById('empty-state-actions');
+
+            if (!grid || !emptyState) return;
+
+            const items = getFilteredAndSortedProducts();
+
+            if (items.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+
+                const hasFilter = Boolean(state.searchQuery) || state.selectedCategory !== 'الكل';
+                if (hasFilter) {
+                    if (emptyTitle) emptyTitle.textContent = 'لا توجد منتجات مطابقة';
+                    if (emptyDesc) emptyDesc.textContent = 'جرّب تغيير كلمة البحث أو اختيار تصنيف آخر.';
+                    if (emptyActions) {
+                        emptyActions.innerHTML = `
+                            <button onclick="resetFilters()" class="px-4 py-2.5 rounded-2xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">
+                                إعادة ضبط الفلاتر
+                            </button>
+                        `;
+                    }
+                } else {
+                    if (emptyTitle) emptyTitle.textContent = 'المتجر فارغ حالياً';
+                    if (emptyDesc) emptyDesc.textContent = 'لم يتم نشر أي منتجات بعد. نشر وتعديل المنتجات متاح للمالك فقط.';
+                    if (emptyActions) {
+                        emptyActions.innerHTML = state.isAdminAuthenticated
+                            ? `<button onclick="openProductModal()" class="px-5 py-2.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold shadow-glow">إضافة أول منتج</button>`
+                            : `<button onclick="openAuthModal()" class="px-5 py-2.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold shadow-glow">دخول المالك لنشر المنتجات</button>`;
+                    }
+                }
+                refreshIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = items.map(product => {
+                const safeId = escapeHtml(product.id);
+                const safeName = escapeHtml(product.name);
+                const safeCategory = escapeHtml(product.category || 'عام');
+                const safeDesc = escapeHtml(product.description || '');
+                const hasImage = Boolean(product.image);
+
+                const ownerControls = state.isAdminAuthenticated ? `
+                    <div class="flex items-center gap-1.5 pt-3 mt-3 border-t border-slate-100 dark:border-slate-800">
+                        <button onclick="openProductModal('${safeId}')"
+                            class="flex-1 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5 text-primary-600 dark:text-indigo-400"></i>
+                            <span>تعديل</span>
+                        </button>
+                        <button onclick="deleteProduct('${safeId}')"
+                            class="flex-1 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span>حذف</span>
+                        </button>
+                    </div>
+                ` : '';
+
+                return `
+                    <article class="group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            ${hasImage
+                                ? `<img src="${escapeHtml(product.image)}" alt="${safeName}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
+                                : `<div class="w-full h-full flex items-center justify-center text-slate-300 dark:text-slate-600"><i data-lucide="image" class="w-12 h-12"></i></div>`
+                            }
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-[11px] font-extrabold text-slate-700 dark:text-slate-200 shadow-sm">
+                                ${safeCategory}
+                            </span>
+                        </div>
+
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white line-clamp-1 mb-1.5">${safeName}</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed mb-4">
+                                    ${safeDesc || 'منتج متاح للطلب المباشر عبر المتجر.'}
+                                </p>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-base font-extrabold text-primary-600 dark:text-indigo-400">${formatPrice(product.price)}</span>
+                                    <button onclick="addToCart('${safeId}')"
+                                        class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-extrabold shadow-glow transition-all active:scale-95">
+                                        <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                                        <span>أضف للسلة</span>
+                                    </button>
+                                </div>
+                                ${ownerControls}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        function resetFilters() {
+            state.searchQuery = '';
+            state.selectedCategory = 'الكل';
+            const d = document.getElementById('search-input-desktop');
+            const m = document.getElementById('search-input-mobile');
+            if (d) d.value = '';
+            if (m) m.value = '';
+            renderCategoryFilters();
+            renderProducts();
         }
 
         function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
+            const product = state.products.find(p => String(p.id) === String(productId));
             if (!product) return;
 
-            const existing = cart.find(item => item.id === productId);
+            const existing = state.cart.find(item => String(item.id) === String(productId));
             if (existing) {
                 existing.qty += 1;
             } else {
-                cart.push({
+                state.cart.push({
                     id: product.id,
                     name: product.name,
-                    price: Number(product.price),
-                    category: product.category,
+                    price: Number(product.price) || 0,
                     image: product.image || '',
                     qty: 1
                 });
             }
 
-            localStorage.setItem('my_store_cart', JSON.stringify(cart));
-            updateCartUI();
-            showToast(`تمت إضافة "${product.name}" إلى السلة.`, 'success');
+            saveToStorage(STORAGE_KEYS.CART, state.cart);
+            renderCart();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`, 'success');
         }
 
         function updateCartQty(productId, delta) {
-            const idx = cart.findIndex(item => item.id === productId);
+            const idx = state.cart.findIndex(item => String(item.id) === String(productId));
             if (idx === -1) return;
-            cart[idx].qty += delta;
-            if (cart[idx].qty <= 0) {
-                cart.splice(idx, 1);
+
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) {
+                state.cart.splice(idx, 1);
             }
-            localStorage.setItem('my_store_cart', JSON.stringify(cart));
-            updateCartUI();
+
+            saveToStorage(STORAGE_KEYS.CART, state.cart);
+            renderCart();
         }
 
         function removeFromCart(productId) {
-            cart = cart.filter(item => item.id !== productId);
-            localStorage.setItem('my_store_cart', JSON.stringify(cart));
-            updateCartUI();
+            state.cart = state.cart.filter(item => String(item.id) !== String(productId));
+            saveToStorage(STORAGE_KEYS.CART, state.cart);
+            renderCart();
         }
 
-        function updateCartUI() {
-            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            const subtotal = cart.reduce((sum, item) => sum + item.qty * Number(item.price), 0);
+        function openCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer?.classList.remove('hidden');
+            drawer?.classList.add('flex');
+            renderCart();
+        }
 
-            document.getElementById('cart-count-badge').textContent = totalQty;
-            document.getElementById('cart-items-count-label').textContent = `${totalQty} منتجات في السلة`;
-            document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
-            document.getElementById('cart-total').textContent = formatPrice(subtotal);
+        function closeCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer?.classList.add('hidden');
+            drawer?.classList.remove('flex');
+        }
 
+        function renderCart() {
+            const badge = document.getElementById('cart-count-badge');
             const container = document.getElementById('cart-items-container');
-            if (cart.length === 0) {
-                container.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">
-                    <i data-lucide="shopping-bag" class="w-10 h-10 mx-auto mb-3 opacity-50"></i>
-                    <p>سلة التسوق فارغة حالياً.</p>
-                </div>`;
-                lucide.createIcons();
+            const totalEl = document.getElementById('cart-total-price');
+            const footer = document.getElementById('cart-footer');
+
+            const totalQty = state.cart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+            const totalPrice = state.cart.reduce((sum, item) => sum + ((Number(item.price) || 0) * (Number(item.qty) || 0)), 0);
+
+            if (badge) badge.textContent = String(totalQty);
+            if (totalEl) totalEl.textContent = formatPrice(totalPrice);
+
+            if (!container) return;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-slate-400">
+                        <i data-lucide="shopping-bag" class="w-12 h-12 mb-3 opacity-50"></i>
+                        <p class="text-sm font-bold text-slate-600 dark:text-slate-300">سلة التسوق فارغة</p>
+                        <p class="text-xs mt-1">أضف منتجات من المتجر لبدء طلبك</p>
+                    </div>
+                `;
+                footer?.classList.add('hidden');
+                refreshIcons();
                 return;
             }
 
-            container.innerHTML = cart.map(item => {
-                const fallbackUrl = getFallbackImage(item.name);
-                const imgSrc = item.image && item.image.trim() !== '' ? item.image : fallbackUrl;
-                return `<div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
-                    <img src="${escapeHTML(imgSrc)}" alt="${escapeHTML(item.name)}"
-                        onerror="this.onerror=null;this.src='${fallbackUrl}';"
-                        class="w-16 h-16 rounded-xl object-cover shrink-0">
-                    <div class="flex-1 min-w-0">
-                        <h4 class="text-sm font-bold truncate">${escapeHTML(item.name)}</h4>
-                        <p class="text-xs text-primary-600 dark:text-indigo-400 font-bold mt-0.5">${formatPrice(item.price * item.qty)}</p>
-                        <div class="flex items-center gap-2 mt-2">
-                            <button onclick="updateCartQty('${escapeHTML(item.id)}', -1)"
-                                class="w-6 h-6 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-bold flex items-center justify-center">-</button>
-                            <span class="text-xs font-extrabold px-1">${item.qty}</span>
-                            <button onclick="updateCartQty('${escapeHTML(item.id)}', 1)"
-                                class="w-6 h-6 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-bold flex items-center justify-center">+</button>
+            footer?.classList.remove('hidden');
+            container.innerHTML = state.cart.map(item => {
+                const safeId = escapeHtml(item.id);
+                return `
+                    <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                        <div class="w-16 h-16 rounded-xl bg-slate-200 dark:bg-slate-700 overflow-hidden shrink-0">
+                            ${item.image
+                                ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover">`
+                                : `<div class="w-full h-full flex items-center justify-center text-slate-400"><i data-lucide="image" class="w-5 h-5"></i></div>`
+                            }
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-extrabold truncate">${escapeHtml(item.name)}</h4>
+                            <p class="text-xs font-bold text-primary-600 dark:text-indigo-400 mt-0.5">${formatPrice(item.price)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateCartQty('${safeId}', -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-bold">-</button>
+                                <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+                                <button onclick="updateCartQty('${safeId}', 1)" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-bold">+</button>
+                                <button onclick="removeFromCart('${safeId}')" class="mr-auto text-rose-500 hover:text-rose-600 p-1">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
-                    <button onclick="removeFromCart('${escapeHTML(item.id)}')"
-                        class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    </button>
-                </div>`;
+                `;
             }).join('');
 
-            lucide.createIcons();
+            refreshIcons();
         }
 
-        function buildOrderSummaryText() {
-            if (cart.length === 0) return '';
-            const customerName = document.getElementById('customer-name-input').value.trim();
-            const customerAddress = document.getElementById('customer-address-input').value.trim();
-            const subtotal = cart.reduce((sum, item) => sum + item.qty * Number(item.price), 0);
+        function checkoutViaWhatsApp() {
+            if (state.cart.length === 0) {
+                showToast('السلة فارغة', 'error');
+                return;
+            }
+
+            const phone = sanitizePhoneForWhatsApp(state.settings.whatsapp);
+            const customerName = (document.getElementById('customer-name-input')?.value || '').trim();
+            const customerNote = (document.getElementById('customer-note-input')?.value || '').trim();
 
             const lines = [
-                `طلب جديد من (${storeSettings.name}):`,
-                '------------------------------',
-                ...cart.map((item, idx) => `${idx + 1}. ${item.name} × ${item.qty} = ${formatPrice(item.price * item.qty)}`),
-                '------------------------------',
-                `الإجمالي النهائي: ${formatPrice(subtotal)}`
+                `مرحباً *${state.settings.name}*، أود تأكيد الطلب التالي:`,
+                ''
             ];
 
             if (customerName) lines.push(`الاسم: ${customerName}`);
-            if (customerAddress) lines.push(`العنوان: ${customerAddress}`);
+            if (customerNote) lines.push(`العنوان / ملاحظة: ${customerNote}`);
+            if (customerName || customerNote) lines.push('');
 
-            return lines.join('\n');
+            let total = 0;
+            state.cart.forEach((item, idx) => {
+                const subtotal = (Number(item.price) || 0) * (Number(item.qty) || 0);
+                total += subtotal;
+                lines.push(`${idx + 1}. ${item.name} × ${item.qty} = ${formatPrice(subtotal)}`);
+            });
+
+            lines.push('');
+            lines.push(`*الإجمالي الكلي: ${formatPrice(total)}*`);
+
+            const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
         }
 
-        function sendOrderViaWhatsApp() {
-            if (cart.length === 0) {
-                showToast('السلة فارغة! أضف منتجات أولاً.', 'danger');
-                return;
-            }
-            const phone = formatInternationalWhatsApp(storeSettings.whatsapp);
-            const text = buildOrderSummaryText();
-            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
-        }
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            state.products = loadFromStorage(STORAGE_KEYS.PRODUCTS, []);
+            state.cart = loadFromStorage(STORAGE_KEYS.CART, []);
+            state.settings = normalizeSettings(loadFromStorage(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS));
 
-        function copyOrderDetails() {
-            if (cart.length === 0) {
-                showToast('السلة فارغة! لا توجد تفاصيل لنسخها.', 'danger');
-                return;
-            }
-            const text = buildOrderSummaryText();
-            const tempArea = document.createElement('textarea');
-            tempArea.value = text;
-            document.body.appendChild(tempArea);
-            tempArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempArea);
-            showToast('تم نسخ تفاصيل الطلب إلى الحافظة.', 'success');
-        }
+            applyStoreSettingsToUI();
+            restoreAdminSession();
+            renderCategoryFilters();
+            renderProducts();
+            renderCart();
+            refreshIcons();
+
+            loadInitialDataFromFirebase();
+        });
     </script>
 </body>
 </html>
