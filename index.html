@@ -148,6 +148,11 @@
                     <i data-lucide="settings" class="w-3.5 h-3.5"></i>
                     <span>إعدادات المتجر</span>
                 </button>
+                <button onclick="clearAllProducts()"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold transition-colors">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <span>مسح المنتجات</span>
+                </button>
                 <button onclick="logoutAdmin()"
                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/30 hover:bg-slate-900/50 text-white font-bold transition-colors">
                     <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
@@ -904,6 +909,36 @@
             } catch {
                 updateFirebaseStatus(false);
                 showToast('تم الحذف محلياً', 'info');
+            }
+        }
+
+        async function clearAllProducts() {
+            if (!state.isAdmin) {
+                openAuthModal();
+                return;
+            }
+            if (state.products.length === 0) {
+                showToast('لا توجد منتجات لمسحها', 'info');
+                return;
+            }
+            if (!confirm('هل أنت متأكد من مسح جميع المنتجات من المتجر نهائياً؟')) return;
+
+            state.products = [];
+            state.cart = [];
+            state.selectedCategory = 'الكل';
+            saveToStorage(STORAGE_KEYS.PRODUCTS, state.products);
+            saveToStorage(STORAGE_KEYS.CART, state.cart);
+            renderCategoryFilters();
+            renderProducts();
+            updateCartUI();
+
+            try {
+                await fbRequest('/products', 'DELETE');
+                updateFirebaseStatus(true);
+                showToast('تم مسح جميع المنتجات بنجاح', 'success');
+            } catch {
+                updateFirebaseStatus(false);
+                showToast('تم مسح المنتجات محلياً', 'info');
             }
         }
 
